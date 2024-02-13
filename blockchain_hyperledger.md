@@ -1,7 +1,7 @@
 # Criando a Blockchain
 
 ## Criar uma VM no EC2 através do Cloudformation:
-````
+```
 Description: Instancia EC2 para BC Hyperledger Fabric
 
 Resources:
@@ -75,7 +75,7 @@ Outputs:
     Value: !GetAtt "InstanceSecurityGroup.GroupId"
     Export:
         Name: SGBCId     
-````
+```
 
 ## Instalar os recursos na VM: Go, Nodejs, Npm e Docker
 ```
