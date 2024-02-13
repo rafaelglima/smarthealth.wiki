@@ -11,14 +11,9 @@ eksctl create cluster --name hapifhir --region us-east-1 --version 1.28 --vpc-pu
 aws eks update-kubeconfig --name hapifhir --region us-east-1
 ```
 
-### Cria o serviço
+### Registrando o serviço / deployment no cluster eks
 ```
-kubectl aply -f ./arquivo-svc.yaml
-```
-
-### Cria o deployment
-```
-kubectl apply -f ./arquivo-deployment.yaml
+kubectl apply -f hapifhir-service.yaml, hapifhir-deployment.yaml, hapi-configmap.yaml
 ```
 
 ### Verifica os status de: nodes, serviço, deployment e pods, respectivamente:
@@ -27,6 +22,11 @@ kubectl get node -o wide
 kubectl get service
 kubectl get deployment
 kubectl get pod
+```
+
+### Verificação de logs dos pods
+```
+kubectl logs [nome_pod]
 ```
 
 # Referências
