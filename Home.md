@@ -22,23 +22,22 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 </p>
 
 ## 3 - Etapas do Projeto
+
 ### 3.1 - Arquitetura do Estudo de Caso
 
-### 3.2 - Criação da Infraestrutura Lógica
-#### Sub-Redes (VPCs e Subnets)
-#### Criação do Bastion Host
-#### Simulador IoT
-#####  Criação dos Devices IoT e seus metadados
+### 3.2 - VPCs, Subnets e Bastion Host
 
-### 3.3 - SGBD PostgreSQL (Amazon RDS)
+### 3.3 - Simulador IoT
 
-### 3.4 - Cluster Hapi-Fhir (Amazon EKS)
+### 3.4 - SGBD PostgreSQL (Amazon RDS)
 
-### 3.5 - Cluster IPFS (Amazon EKS e Amazon EFS)
+### 3.5 - Cluster Hapi-Fhir (Amazon EKS)
 
-### 3.6 - Blockchain Hyperledger Fabric
+### 3.6 - [[Cluster IPFS (Amazon EKS e Amazon EFS)|cluster_ipfs]]
 
-### 3.7 - Criação dos Códigos Serverless
+### 3.7 - Blockchain Hyperledger Fabric
+
+### 3.8 - Codificação
 #### Lambda-IoT (Python)
 #### Lambda-IPFS (Python)
 #### Lambda-BC (Node.js)
