@@ -1,6 +1,6 @@
 # Criando a Blockchain
 
-## Criar uma VM no EC2 com os recursos: Go, Nodejs e Npm
+## Criar uma VM no EC2 com os recursos: Go, Nodejs, Npm e Docker
 ```
 wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
 sudo tar -xvf go1.21.6.linux-amd64.tar.gz 
@@ -11,6 +11,9 @@ sudo apt -y install nodejs
 sudo apt -y install npm
 node -v
 npm -v
+sudo apt -y install docker
+sudo usermod -aG docker $USER
+sudo reboot
 ```
 
 ## Instalando o fabric (ex.: versão 2.4.9):
