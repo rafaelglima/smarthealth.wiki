@@ -14,7 +14,8 @@ npm -v
 
 ## Instalando o fabric (ex.: versão 2.4.9):
 ```
-curl -sSL https://bit.ly/2ysbOFE | bash -s -- 2.4.9 1.5.5
+curl -sSL https://bit.ly/2ysbOFE | sudo bash -s -- 2.4.9 1.5.5
+sudo chown -R ubuntu.ubuntu fabric-samples
 ```
 
 ## Criar o chaincode smarthealth na pasta:
