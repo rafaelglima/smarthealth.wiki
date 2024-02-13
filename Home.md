@@ -40,7 +40,7 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 ### 3.8 - [Codificação](codificacao) 
  * Lambda-IoT (Python)
  * Lambda-IPFS (Python)
- * Lambda-BC (Node.js)
+ * API-BC (Node.js)
 
 ***
 
