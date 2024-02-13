@@ -21,8 +21,9 @@
 1.  Executar o script "registerUser.js" do fabcar para criar o appUser.id para a API;
 2.  Criar a pasta "apiserver" e a subpasta "wallet" no host da API e copiar o appUser.id para a pasta wallet;
 3. Copiar o o arquivo de conexão "connection-org1.json" para a pasta apiserver;
-4. Alterar o host/ip de conexão de localhost para o endereço ip do API Host.
-
+4. Alterar o host/ip de conexão de localhost para o endereço ip do API Host;
+5. Instalar pacotes do ambiente;
+6. Rodar a apiserver.js
 
 
 # Referências
