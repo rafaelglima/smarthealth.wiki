@@ -1,0 +1,29 @@
+# Codificação
+
+## Lambda-IoT (Python)
+
+```
+
+
+```
+
+## Lambda-IPFS (Python)
+
+```
+
+
+```
+
+## API-BC (Node.js)
+
+### Preparar o host da API:
+* Os passos abaixo podem ser seguidos conforme a referência [[1]](https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc):
+1.  Executar o script "registerUser.js" do fabcar para criar o appUser.id para a API;
+2.  Criar a pasta "apiserver" e a subpasta "wallet" no host da API e copiar o appUser.id para a pasta wallet;
+3. Copiar o o arquivo de conexão "connection-org1.json" para a pasta apiserver;
+4. Alterar o host/ip de conexão de localhost para o endereço ip do API Host.
+
+
+
+# Referências
+[Implementation API Server for Hyperledger Fabric] (https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc)
