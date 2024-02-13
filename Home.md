@@ -23,19 +23,19 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ## 3 - Etapas do Projeto
 
-### 3.1 - [Arquitetura do Estudo de Caso](arquietura-smarthealth)
+### 3.1 - [Arquitetura do Estudo de Caso](arquietura_smarthealth)
 
-### 3.2 - [VPCs, Subnets e Bastion Host](vpc-subnets)
+### 3.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
-### 3.3 - [Simulador IoT](simulador-iot)
+### 3.3 - [Simulador IoT](simulador_iot)
 
-### 3.4 - [SGBD PostgreSQL (Amazon RDS)](sgbd-postgresql)
+### 3.4 - [SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
-### 3.5 - [Cluster Hapi-Fhir (Amazon EKS)](cluster-hapifhir)
+### 3.5 - [Cluster Hapi-Fhir (Amazon EKS)](cluster_hapifhir)
 
-### 3.6 - [Cluster IPFS (Amazon EKS e Amazon EFS)](cluster-ipfs)
+### 3.6 - [Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
 
-### 3.7 - [Blockchain Hyperledger Fabric](blockchain-hyperledger)
+### 3.7 - [Blockchain Hyperledger Fabric](blockchain_hyperledger)
 
 ### 3.8 - [Codificação](codificacao) 
  * Lambda-IoT (Python)
