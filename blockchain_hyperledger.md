@@ -36,9 +36,13 @@ export FABRIC_CFG_PATH=$PWD/../config/
 peer version
 ```
 
-## Subindo a rede blockchain de teste e instalando o chaincode:
+## Subindo a rede blockchain de teste:
 ```
 ./network.sh up createChannel -ca -c channelsh -s couchdb
+```
+
+## Instalando o chaincode:
+```
 ./network.sh deployCC -c channelsh -ccn smarthealthcc -ccp ../chaincode/smarthealth/go -ccv 1 -ccl go
 ```
 
