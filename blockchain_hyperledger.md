@@ -1,6 +1,83 @@
 # Criando a Blockchain
 
-## Criar uma VM no EC2 com os recursos: Go, Nodejs, Npm e Docker
+## Criar uma VM no EC2 através do Cloudformation:
+````
+Description: Instancia EC2 para BC Hyperledger Fabric
+
+Resources:
+  # Security Group 
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable SSH access via port 22 and 80 and AllPortsTCP
+      VpcId: !ImportValue 'VpcId'
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 22
+        ToPort: 22
+        CidrIp: "0.0.0.0/0"
+      - IpProtocol: tcp
+        FromPort: 80
+        ToPort: 80
+        CidrIp: "0.0.0.0/0"
+      - IpProtocol: tcp
+        FromPort: 0
+        ToPort: 65535
+        CidrIp: "0.0.0.0/0"
+
+  EC2Instance: 
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: "t2.small"
+      ImageId: "ami-0c7217cdde317cfec"
+      Tags:
+        - Key: Name
+          Value: BCHost1
+      KeyName: "ec2ufsc1"
+      BlockDeviceMappings: 
+      - DeviceName: "/dev/sda1" #/dev/sdm
+        Ebs: 
+          VolumeType: "gp2"
+          DeleteOnTermination: "true"
+          VolumeSize: 30
+      NetworkInterfaces: 
+        - AssociatePublicIpAddress: "true"
+          DeviceIndex: "0"
+          GroupSet: 
+            - !GetAtt "InstanceSecurityGroup.GroupId"
+          SubnetId: !ImportValue "PrivSN1Id"
+      UserData:
+        Fn::Base64:
+          !Sub |
+            #!/bin/bash
+            apt-get update
+            apt-get -y install curl
+            apt-get -y install docker-compose
+            apt-get -y install docker
+            apt-get -y install jq
+            apt-get -y install mc
+  EIP:
+      Type: AWS::EC2::EIP
+      Properties:
+        InstanceId: !Ref EC2Instance
+        Domain: !ImportValue 'VpcId'
+        Tags:
+          - Key: Name
+            Value: BC1EIP
+Outputs:
+  PublicBCIP:
+    Description: Public IP da instancia EC2 BC
+    Value: !GetAtt [EC2Instance, PublicIp]
+    Export:
+        Name: PublicBCIP
+  SGBCId:
+    Description: Id do SG da instancia EC2
+    Value: !GetAtt "InstanceSecurityGroup.GroupId"
+    Export:
+        Name: SGBCId     
+````
+
+## Instalar os recursos na VM: Go, Nodejs, Npm e Docker
 ```
 wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
 sudo tar -xvf go1.21.6.linux-amd64.tar.gz 
