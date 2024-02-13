@@ -17,7 +17,10 @@ npm -v
 curl -sSL https://bit.ly/2ysbOFE | bash -s -- 2.4.9 1.5.5
 ```
 
-## Criar o chaincode "smarthealth" na pasta: ˜/fabric-samples/chaincode/smarthealth/go
+## Criar o chaincode smarthealth na pasta:
+```
+ ˜/fabric-samples/chaincode/smarthealth/go
+```
 
 ## Dentro da pasta do chaincode executar:
 ```
