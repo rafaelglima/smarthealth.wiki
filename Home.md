@@ -5,6 +5,8 @@
 
 Este é um repositório usado como base para mostrar o passo a passo de construção do ambiente de testes (estudo de caso) referente à arquitetura de saúde inteligente (Smarthealth).
 
+***
+
 ## 1 - Tecnologias Utilizadas
 <p display="inline-block">
   <img width="48" src="https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/community/logos/python-logo-only.png" alt="python-logo"/>
@@ -41,11 +43,18 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 #### Lambda-IPFS (Python)
 #### Lambda-BC (Node.js)
 
+***
+
 # Referências
 
 [AWS] (https://aws.amazon.com)
+
 [Hapi Fhir] (https://hapifhir.io/hapi-fhir/docs/)
+
 [Hapi Fhir - Repositório] (https://github.com/hapifhir/hapi-fhir-jpaserver-starter)
+
 [IPFS] (https://docs.ipfs.tech)
+
 [IPFS Cluster] (https://docs.ipfs.tech)
+
 [Hyperledger Fabric] (https://hyperledger-fabric.readthedocs.io)
