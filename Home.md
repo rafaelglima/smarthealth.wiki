@@ -44,14 +44,8 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 # Referências
 
 [AWS] (https://aws.amazon.com)
-
 [Hapi Fhir] (https://hapifhir.io/hapi-fhir/docs/)
-
 [Hapi Fhir - Repositório] (https://github.com/hapifhir/hapi-fhir-jpaserver-starter)
-
-[IPFS](https://docs.ipfs.tech)
-
-[IPFS Cluster](https://docs.ipfs.tech)
-
+[IPFS] (https://docs.ipfs.tech)
+[IPFS Cluster] (https://docs.ipfs.tech)
 [Hyperledger Fabric] (https://hyperledger-fabric.readthedocs.io)
-
