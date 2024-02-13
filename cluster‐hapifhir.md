@@ -1,13 +1,33 @@
 # Criando o Cluster EKS
 
-<p>Comando para criação do cluster EKS a partir do Bastion Host</p>
+## Comando para criação do cluster EKS a partir do Bastion Host
 
-''''
+```
+eksctl create cluster --name hapifhir --region us-east-1 --version 1.28 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
 
-eksctl create cluster --name hapifhir --version 1.28 --region us-east-1 --nodegroup-name workers --node-type t2.micro --nodes 2 --nodes-min 1 --nodes-max 3 --managed
+```
+### Habilita a conexão do cluster para o gerenciamento via console
+```
+aws eks update-kubeconfig --name hapifhir --region us-east-1
+```
 
-''''
+### Cria o serviço
+```
+kubectl aply -f ./arquivo-svc.yaml
+```
 
+### Cria o deployment
+```
+kubectl apply -f ./arquivo-deployment.yaml
+```
+
+### Verifica os status de: nodes, serviço, deployment e pods, respectivamente:
+```
+kubectl get node -o wide
+kubectl get service
+kubectl get deployment
+kubectl get pod
+```
 
 # Referências
 [Instalar Kubectl] (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html)
