@@ -13,7 +13,7 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 
 ### Registrando o serviço / deployment no cluster eks
 ```
-kubectl apply -f hapifhir-service.yaml, hapifhir-deployment.yaml, hapi-configmap.yaml
+kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
 ```
 
 ### Verifica os status de: nodes, serviço, deployment e pods, respectivamente:
