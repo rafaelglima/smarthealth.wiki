@@ -6,6 +6,9 @@
 
 
 ```
+### Deploy lambda usando o Chalice:
+1.  Alterar o arquivo da pasta do projeto chalice .chalice/config.json para definir previamente as subnets e layer.
+
 
 ## Lambda-IPFS (Python)
 
