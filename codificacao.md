@@ -29,6 +29,17 @@
 6. Rodar a apiserver.js
 
 
+## Lambda-BC (Nodejs)
+Transformando a apiserver.js em uma função lambda.
+
+### Deploy lambda usando o serverless:
+1.  Alterar o arquivo da pasta do projeto serverless.yml para definir previamente region e versão do nodejs.
+```
+nvm ls
+nvm use 18.19.1
+serverless deploy
+```
+
 # Referências
 [Implementation API Server for Hyperledger Fabric] (https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc)
 
