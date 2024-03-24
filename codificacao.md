@@ -31,6 +31,46 @@
 
 ## Lambda-BC (Nodejs)
 Transformando a apiserver.js em uma função lambda.
+Utilizando a IDE do Cloud9 da AWS.
+
+''''
+cd enviroment
+mkdir apiserver
+nvm ls
+nvm use 18.19.1
+npm install serverless -g
+serverless create --template aws-nodejs --path .
+serverless deploy -v
+''''
+
+#### Criando duas layers necessárias devido ao tamanho das bibliotecas. Deve-se dividir em duas etapas para empacotar e enviar.
+''''
+zip -r nodejs_1.zip nodejs
+aws lambda publish-layer-version --layer-name nodejs_1 --zip-file fileb://nodejs_1.zip --compatible-runtimes nodejs18.x --region us-east-1
+
+zip -r nodejs_2.zip nodejs
+aws lambda publish-layer-version --layer-name nodejs_2 --zip-file fileb://nodejs_2.zip --compatible-runtimes nodejs18.x --region us-east-1
+
+''''
+#### Adicionar na role da lambda criada uma policy para poder mudar de vpc
+''''
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:CreateNetworkInterface",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DescribeInstances",
+        "ec2:AttachNetworkInterface"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+''''
 
 ### Deploy lambda usando o serverless:
 1.  Alterar o arquivo da pasta do projeto serverless.yml para definir previamente region e versão do nodejs.
