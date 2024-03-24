@@ -31,3 +31,5 @@
 
 # Referências
 [Implementation API Server for Hyperledger Fabric] (https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc)
+
+[Uso da bilbioteca serverless nodejs para lambda] (https://www.youtube.com/watch?v=jiP45rEOEbA)
