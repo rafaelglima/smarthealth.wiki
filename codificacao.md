@@ -1,17 +1,21 @@
 # Codificação
 
-## Lambda-IoT (Python)
+## Lambda-Sensors (Python)
 
 ### Criando o ambiente virtual
 ```
-mkdir lambda-iot
-cd lambda-iot
+sudo add-apt-repository ppa:deadsnakes/ppa -y
+sudo apt install python3.8
+sudo apt install python3.8-distutils
+
+mkdir lambda-sensors
+cd lambda-sensors
 mkdir venv
 cd venv
-virtualenv lambda-iot
-source lambda-iot/bin/activate
+virtualenv -p python3.7 lambda-sensors
+source lambda-sensors/bin/activate
 cd ..
-cd lambda-iot
+cd lambda-sensors
 pip install chalice
 chalice new-project 
 [escolher Function Lambda Only]
