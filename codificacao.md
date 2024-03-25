@@ -2,9 +2,19 @@
 
 ## Lambda-IoT (Python)
 
+### Criando o ambiente virtual
 ```
-
-
+mkdir lambda-iot
+cd lambda-iot
+mkdir venv
+cd venv
+virtualenv lambda-iot
+source lambda-iot/bin/activate
+cd ..
+cd lambda-iot
+pip install chalice
+chalice new-project 
+[escolher Function Lambda Only]
 ```
 ### Deploy lambda usando o Chalice:
 1.  Alterar o arquivo da pasta do projeto chalice .chalice/config.json para definir previamente as subnets e layer.
