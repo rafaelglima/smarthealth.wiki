@@ -12,13 +12,30 @@ mkdir lambda-sensors
 cd lambda-sensors
 mkdir venv
 cd venv
-virtualenv -p python3.7 lambda-sensors
+virtualenv -p python3.8 lambda-sensors
 source lambda-sensors/bin/activate
 cd ..
 cd lambda-sensors
 pip install chalice
 chalice new-project 
 [escolher Function Lambda Only]
+```
+### Código da Lambda
+```
+```
+
+### Criando a Layer
+```
+mkdir python
+python -m pip install httpx -t python/ && \
+python -m pip install httpcore -t python/ && \
+python -m pip install urllib3==1.26.18 -t python/ && \
+python -m pip install boto3 -t python/ 
+
+zip -r layer_lambda-sensors.zip python
+
+aws lambda publish-layer-version --layer-name layer_lambda-sensors --zip-file fileb://layer_lambda-sensors.zip --compatible-runtimes python3.8 --region sa-east-1
+
 ```
 ### Deploy lambda usando o Chalice:
 1.  Alterar o arquivo da pasta do projeto chalice .chalice/config.json para definir previamente as subnets e layer.
