@@ -466,7 +466,8 @@ Resources:
     Properties:
       VpcId: !ImportValue 'VpcId'
       PeerRegion: sa-east-1
-      PeerVpcId: vpc-083c73cfb2ad0c8da
+      #VPC de Destino (alterar o PeerVpcId)
+      PeerVpcId: vpc-05183e56089aee723
       Tags:
       - Key: Name
         Value: VPC-Peering
