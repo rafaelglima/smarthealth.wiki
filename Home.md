@@ -19,6 +19,8 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 <p display="inline-block">
   <img width="48" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png" alt="vscode-logo"/>
+
+<img width="48" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8ZugVPoynH_criKDWGtLZiI2oCHd-NIDLQyrarnbfLw&s" alt="cloud9-logo"/>
 </p>
 
 ## 3 - Etapas do Projeto
