@@ -465,12 +465,12 @@ Resources:
     Type: AWS::EC2::VPCPeeringConnection
     Properties:
       VpcId: !ImportValue 'VpcId'
-      PeerRegion: sa-east-1
       #VPC de Destino (alterar o PeerVpcId)
+      PeerRegion: us-east-1
       PeerVpcId: vpc-05183e56089aee723
       Tags:
       - Key: Name
-        Value: VPC-Peering
+        Value: VPC-Peering-Fog-to-Cloud
 
 #Outputs
 Outputs:
