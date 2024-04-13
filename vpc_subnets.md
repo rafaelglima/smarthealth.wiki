@@ -127,6 +127,11 @@ Outputs:
     Value: !Ref PubSN3
     Export:
       Name: PubSN3Id
+  rtPubId:
+    Description: ID of route table
+    Value: !Ref rtPub
+    Export:
+      Name: rtPubId    
 ```
 ### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer)
 
