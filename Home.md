@@ -1,4 +1,4 @@
-<h1 align="center">Arquitetura Smarthealth</h1>
+<h1 align="center">Arquitetura Smart Health - SHDM</h1>
 <p align="center"><i>Repositório da arquitetura utilizada na tese de doutorado! </i></p>
 
 # Sobre este projeto
