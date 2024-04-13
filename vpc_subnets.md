@@ -373,3 +373,79 @@ Outputs:
     Export:
       Name: PrivSN3Id      
 ```
+
+## Criando a instância EC2 do Bastion Host via CloudFormation
+
+* Antes de criar a stack deve-se criar o par de chaves e definir o mesmo nome que no script do CloudFormation (ex.: shdmkey)
+* Deve-se criar um role do EC2 com permissão para gerir serviços do AWS e anexar à instância criada
+
+```
+Description: Instancia EC2 para Gerenciar Arquitetura
+
+Resources:
+  # Security Group 
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable SSH access via port 22 and 80
+      VpcId: !ImportValue 'VpcId'
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 22
+        ToPort: 22
+        CidrIp: "0.0.0.0/0"
+      - IpProtocol: tcp
+        FromPort: 80
+        ToPort: 80
+        CidrIp: "0.0.0.0/0"
+
+  EC2Instance: 
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: "t2.small"
+      ImageId: "ami-08af887b5731562d3"
+      Tags:
+        - Key: Name
+          Value: BastionHost1
+      KeyName: "shdmkey"
+      BlockDeviceMappings: 
+      - DeviceName: "/dev/sda1"
+        Ebs: 
+          VolumeType: "gp2"
+          DeleteOnTermination: "true"
+          VolumeSize: 30
+      NetworkInterfaces: 
+        - AssociatePublicIpAddress: "true"
+          DeviceIndex: "0"
+          GroupSet: 
+            - !GetAtt "InstanceSecurityGroup.GroupId"
+          SubnetId: !ImportValue "PubSN1Id"
+      UserData:
+        Fn::Base64:
+          !Sub |
+            #!/bin/bash
+            apt-get update
+            apt-get -y install curl
+            apt-get -y install jq
+            apt-get -y install mc
+            apt-get -y install net-tools
+  EIP:
+      Type: AWS::EC2::EIP
+      Properties:
+        InstanceId: !Ref EC2Instance
+        Domain: !ImportValue 'VpcId'
+        Tags:
+          - Key: Name
+            Value: BH1EIP
+Outputs:
+  PublicIP:
+    Description: Public IP da instancia EC2
+    Value: !GetAtt [EC2Instance, PublicIp]
+    Export:
+        Name: PublicIP
+  SGBHId:
+    Description: Id do SG da instancia EC2
+    Value: !GetAtt "InstanceSecurityGroup.GroupId"
+    Export:
+        Name: SGBHId     
+```
