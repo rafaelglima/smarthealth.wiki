@@ -2,7 +2,7 @@
 
 ## Criando a VPC e Subnets da Camada Usuários (Stacks via CloudFormation)
 
-### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer)
+### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer) (Arquivo: shdm-item1-vpc-sa-east-1)
 
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
@@ -133,7 +133,7 @@ Outputs:
     Export:
       Name: rtPubId    
 ```
-### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer)
+### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) (Arquivo: shdm-item2-vpc-us-east-1)
 
 Deve-se criar a Stack na região da Virgínia (us-east-1)
 
@@ -379,7 +379,7 @@ Outputs:
       Name: PrivSN3Id      
 ```
 
-## Criando a instância EC2 do Bastion Host via CloudFormation
+## Criando a instância EC2 do Bastion Host via CloudFormation (Arquivo: shdm-item5-vpc-peering)
 
 * Antes de criar a stack deve-se criar o par de chaves e definir o mesmo nome que no script do CloudFormation (ex.: shdmkey)
 * Deve-se criar um role do EC2 com permissão para gerir serviços do AWS e anexar à instância criada
@@ -455,7 +455,7 @@ Outputs:
         Name: SGBHId     
 ```
 
-## Criando o enlace de comunicação utilizando VPC Peering e Rotas
+## Criando o enlace de comunicação utilizando VPC Peering
 
 * Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Nuvem (VPC de destino) e altere no script CloudFormation (shdm-item4-vpc-peering)
 * Criar a stack que adiciona o VPC Peering entre a Camada em Névoa e Camada em Nuvem
@@ -484,4 +484,54 @@ Outputs:
     Value: !Ref vpcPeeringConnection
     Export:
       Name: VpcPeeringId
+```
+
+## Criando as rotas (Arquivos: shdm-item6-sa-east-1 e shdm-item7-us-east-1)
+
+* Criando as rotas na Camada em Névoa
+
+```
+Description: Rotas sa-east-1 - para o VPC Peering Connection - Fog to Cloud
+
+Resources:
+  Rota1:
+    Type: 'AWS::EC2::Route'
+    Properties:
+      RouteTableId: !ImportValue 'rtPubId'
+      DestinationCidrBlock: 10.20.0.0/16
+      GatewayId: !ImportValue 'VpcPeeringId'
+```
+
+* Criando as rotas na Camada em Nuvem
+```
+Description: Rotas us-east-1 - para o VPC Peering Connection - Cloud to Fog
+
+Resources:
+  Rota1:
+    Type: 'AWS::EC2::Route'
+    Properties:
+      RouteTableId: !ImportValue 'rtPubId'
+      DestinationCidrBlock: 10.10.0.0/16
+      GatewayId: 'pcx-05f7e3f9aa61dbc4c'
+
+  Rota2:
+    Type: 'AWS::EC2::Route'
+    Properties:
+      RouteTableId: !ImportValue 'rtPriv1Id'
+      DestinationCidrBlock: 10.10.0.0/16
+      GatewayId: 'pcx-05f7e3f9aa61dbc4c'
+
+  Rota3:
+    Type: 'AWS::EC2::Route'
+    Properties:
+      RouteTableId: !ImportValue 'rtPriv2Id'
+      DestinationCidrBlock: 10.10.0.0/16
+      GatewayId: 'pcx-05f7e3f9aa61dbc4c'
+
+  Rota4:
+    Type: 'AWS::EC2::Route'
+    Properties:
+      RouteTableId: !ImportValue 'rtPriv3Id'
+      DestinationCidrBlock: 10.10.0.0/16
+      GatewayId: 'pcx-05f7e3f9aa61dbc4c' 
 ```
