@@ -452,7 +452,7 @@ Outputs:
 
 ## Criando o enlace de comunicação utilizando VPC Peering e Rotas
 
-* Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Névoa e altere no script CloudFormation (shdm-item4-vpc-peering)
+* Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Nuvem (VPC de destino) e altere no script CloudFormation (shdm-item4-vpc-peering)
 * Criar a stack que adiciona o VPC Peering entre a Camada em Névoa e Camada em Nuvem
 * Crie posteriormente as rotas (ida e volta) entre as subredes da Camada em Névoa e Camada em Nuvem
 
