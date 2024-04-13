@@ -1,6 +1,8 @@
 # Simulador IoT (IoT Device Simulator)
 
-## Criar a Stack com o Template do IoT Device Simulator (Arquivo [shdm-item3-iot-device-simulator.template](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item3-iot-device-simulator.template))
+## Criar a Stack com o Template do IoT Device Simulator 
+
+1. (Arquivo [shdm-item3-iot-device-simulator.template](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item3-iot-device-simulator.template))
 
 * Verificar o site oficial e pode-se baixar o Implementation Guide e Template CloudFormation
 * Durante o processo de criar a stack no CloudFormation adicione o e-mail que terá o acesso à Console Web.
