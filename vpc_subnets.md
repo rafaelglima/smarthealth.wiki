@@ -4,6 +4,8 @@
 
 ### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer)
 
+Deve-se criar a Stack na região de São Paulo (sa-east-1)
+
 ```
 Description: VPC - Layer Fog - (uso em SaoPaulo - sa-east-1) - 1 VPC (Fog) com 3 subnets em AZs diferentes
 
@@ -127,6 +129,8 @@ Outputs:
       Name: PubSN3Id
 ```
 ### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer)
+
+Deve-se criar a Stack na região da Virgínia (us-east-1)
 
 ```
 Description: VPC - Layer Cloud - (uso em Norte Virginia - us-east-1) - 1 VPC com 6 subnets (3 publicas e 3 privadas)
