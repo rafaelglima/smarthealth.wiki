@@ -27,20 +27,26 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 3.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
-### 3.3 - [Simulador IoT](simulador_iot)
+### 3.3 - [Camada de Usuários - Simulador IoT](simulador_iot)
 
-### 3.4 - [SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
+### 3.4 - [Camada de Usuários - Bucket S3 e AWS Lambda](camada_usuarios)
 
-### 3.5 - [Cluster Hapi-Fhir (Amazon EKS)](cluster_hapifhir)
+### 3.5 - [Camada em Névoa - Ingestão de Dados e Arquitetura Lambda](camada_em_nevoa)
 
-### 3.6 - [Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
+### 3.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
-### 3.7 - [Blockchain Hyperledger Fabric](blockchain_hyperledger)
+### 3.7 - [Camada em Nuvem - Cluster Hapi-Fhir (Amazon EKS)](cluster_hapifhir)
 
-### 3.8 - [Codificação](codificacao) 
- * Lambda-IoT (Python)
- * Lambda-IPFS (Python)
- * API-BC (Node.js)
+### 3.8 - [Camada em Nuvem - Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
+
+### 3.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric](blockchain_hyperledger)
+
+### 3.10 - [Codificação](codificacao) 
+ * Lambda-Users-S3 (Linguagem: Python)
+ * Lambda-Fog-Sensors (Linguagem: Python)
+ * Lambda-Fog-IPFS (Linguagem: Python)
+ * Lambda-Cloud-BC (Linguagem: Node.js)
+ * Chaincode SmartHealthCC (Linguagem: Go)
 
 ***
 
