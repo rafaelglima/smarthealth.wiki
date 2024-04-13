@@ -455,3 +455,27 @@ Outputs:
 * Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Névoa e altere no script CloudFormation (shdm-item4-vpc-peering)
 * Criar a stack que adiciona o VPC Peering entre a Camada em Névoa e Camada em Nuvem
 * Crie posteriormente as rotas (ida e volta) entre as subredes da Camada em Névoa e Camada em Nuvem
+
+```
+Description: VPC Peering Connection - Conexao entre Fog e Cloud Layers
+
+Resources:
+  #VPC Peering
+  vpcPeeringConnection:
+    Type: AWS::EC2::VPCPeeringConnection
+    Properties:
+      VpcId: !ImportValue 'VpcId'
+      PeerRegion: sa-east-1
+      PeerVpcId: vpc-083c73cfb2ad0c8da
+      Tags:
+      - Key: Name
+        Value: VPC-Peering
+
+#Outputs
+Outputs:
+  VpcPeeringId:
+    Description: ID of created VPC Peering
+    Value: !Ref vpcPeeringConnection
+    Export:
+      Name: VpcPeeringId
+```
