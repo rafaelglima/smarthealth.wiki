@@ -2,7 +2,9 @@
 
 ## Criando a VPC e Subnets da Camada Usuários (Stacks via CloudFormation)
 
-### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer) (Arquivo: shdm-item1-vpc-sa-east-1)
+### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer) 
+
+1. (Arquivo: [shdm-item1-vpc-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item1-vpc-sa-east-1.yaml))
 
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
@@ -133,7 +135,9 @@ Outputs:
     Export:
       Name: rtPubId    
 ```
-### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) (Arquivo: shdm-item2-vpc-us-east-1)
+### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) 
+
+1. (Arquivo: [shdm-item2-vpc-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item2-vpc-us-east-1.yaml))
 
 Deve-se criar a Stack na região da Virgínia (us-east-1)
 
@@ -399,7 +403,9 @@ Outputs:
       Name: rtPriv3Id                
 ```
 
-## Criando a instância EC2 do Bastion Host via CloudFormation (Arquivo: shdm-item5-vpc-peering)
+## Criando a instância EC2 do Bastion Host via CloudFormation 
+
+1. (Arquivo: [shdm-item4-ec2-bastionhost.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item4-ec2-bastionhost.yaml))
 
 * Antes de criar a stack deve-se criar o par de chaves e definir o mesmo nome que no script do CloudFormation (ex.: shdmkey)
 * Deve-se criar um role do EC2 com permissão para gerir serviços do AWS e anexar à instância criada
@@ -477,6 +483,8 @@ Outputs:
 
 ## Criando o enlace de comunicação utilizando VPC Peering
 
+1. (Arquivo: [shdm-item5-vpc-peering.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item5-vpc-peering.yaml))
+
 * Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Nuvem (VPC de destino) e altere no script CloudFormation (shdm-item4-vpc-peering)
 * Criar a stack que adiciona o VPC Peering entre a Camada em Névoa e Camada em Nuvem
 * Crie posteriormente as rotas (ida e volta) entre as subredes da Camada em Névoa e Camada em Nuvem
@@ -506,7 +514,10 @@ Outputs:
       Name: VpcPeeringId
 ```
 
-## Criando as rotas (Arquivos: shdm-item6-sa-east-1 e shdm-item7-us-east-1)
+## Criando as rotas 
+
+1. (Arquivo: [hdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item6-rotas-sa-east-1.yaml))
+2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
 
 * Criando as rotas na Camada em Névoa
 
