@@ -1,6 +1,6 @@
 # Criando as VPCs e Subnets
 
-## Criando a VPC e Subnets da Camada Usuários
+## Criando a VPC e Subnets da Camada Usuários (Stack via Cloudformation)
 
 ```
 Description: VPC - Layer Cloud - (uso em Norte Virginia - us-east-1) - 1 VPC com 6 subnets (3 publicas e 3 privadas)
