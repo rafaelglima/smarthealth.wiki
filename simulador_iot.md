@@ -8,5 +8,17 @@
 * Em seguida poderá criar uma Simulação (Limite de dispositivos é 100)
 
 
+## Criando os tipos de dispositivos IoT
+
+### Dispositivos de Sinais Vitais
+* Frequência Cardíaca
+* Frequência Respiratória
+* Pressão Arterial
+* Temperatura
+
+### Outros Dispositivos
+* Oximetria de Pulso
+* Glicemia
+
 # Referências
 [Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/)
