@@ -9,7 +9,9 @@
 ## Criar o ambiente de desenvolvimento no Cloud9
 
 * Após criar o ambiente do Cloud9, deve-se criar um usuário para acesso ao cli pelo terminal
-* Para isso acesse o IAM e crie a política de nome 'AWSFullAccess' com o seguinte json:
+* Para isso acesse o IAM e crie a política de nome 'AWSFullAccess' com o seguinte json.
+* Esse código foi gerado com o AWS Policy Generator
+
 ```
 {
 	"Version": "2012-10-17",
@@ -25,8 +27,9 @@
 ```
 * Crie um Grupo de Usuários no IAM chamado 'AWSAdministrador'
 * Crie um usuário (ex.: rafaelglimashcli)
-* Gere a Access Key para cli em Credenciais de Segurança do Usuário
+* Crie a Access Key para cli em "Credenciais de Segurança" do Usuário
 * Baixe o .csv se quiser
 * Opcionalmente pode-se criar um usuário no AWS Identity Center (sucesso o SSO) com autenticação MFA para outras aplicações.
 
 # Referências
+[AWS Policy Generator] (https://awspolicygen.s3.amazonaws.com/policygen.html)
