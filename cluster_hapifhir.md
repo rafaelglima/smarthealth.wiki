@@ -13,7 +13,9 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 ```
 
 ### Registrando o serviço / deployment no cluster eks
-* VAMOS ADICIONAR OS ARQUIVOS NO GIT
+
+1. (Arquivos: [arquivos-hapifhir](https://github.com/rafaelglima/smarthealth/tree/main/arquivos-hapifhir)) 
+
 ```
 kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
 ```
