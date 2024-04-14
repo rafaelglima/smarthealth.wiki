@@ -1,6 +1,7 @@
 # Criando o Cluster EKS
 
 ## Comando para criação do cluster EKS a partir do Bastion Host
+* Deve-se substituir os ids das subredes.
 
 ```
 eksctl create cluster --name hapifhir --region us-east-1 --version 1.28 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
@@ -12,6 +13,7 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 ```
 
 ### Registrando o serviço / deployment no cluster eks
+* VAMOS ADICIONAR OS ARQUIVOS NO GIT
 ```
 kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
 ```
