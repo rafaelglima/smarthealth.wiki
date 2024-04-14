@@ -22,6 +22,16 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 * Altere a permissão do arquivo shdmkey.pem com o comando: chmod 400 shdmkey.pem
 * Deve-se criar um role do EC2 com permissão para gerir serviços do AWS e anexar à instância criada
 
+### Preparando a instância
+
+* Instalando pacotes
+```
+sudo apt update
+sudo apt upgrade -y
+sudo reboot
+
+```
+
 ## Criando o enlace de comunicação utilizando VPC Peering
 
 1. (Arquivo: [shdm-item5-vpc-peering.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item5-vpc-peering.yaml))
@@ -34,3 +44,5 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 
 1. (Arquivo: [hdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item6-rotas-sa-east-1.yaml))
 2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
+
+# Referências
