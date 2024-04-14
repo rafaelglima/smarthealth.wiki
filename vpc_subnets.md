@@ -29,7 +29,22 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 sudo apt update
 sudo apt upgrade -y
 sudo reboot
+```
 
+* Instalando o Kubectl
+```
+curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.28.5/2024-01-04/bin/linux/amd64/kubectl
+chmod +x ./kubectl
+mkdir -p $HOME/bin && cp ./kubectl $HOME/bin/kubectl && export PATH=$HOME/bin:$PATH
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
+```
+* Instalando o eksctl
+```
+ARCH=amd64
+PLATFORM=$(uname -s)_$ARCH
+curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$PLATFORM.tar.gz"
+tar -xzf eksctl_$PLATFORM.tar.gz -C /tmp && rm eksctl_$PLATFORM.tar.gz
+sudo mv /tmp/eksctl /usr/local/bin
 ```
 
 ## Criando o enlace de comunicação utilizando VPC Peering
@@ -46,3 +61,5 @@ sudo reboot
 2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
 
 # Referências
+[Instalar Kubectl] (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html)
+[Instalar eksctl] (https://eksctl.io/installation/)
