@@ -2,11 +2,9 @@
 
 ## Criando o banco de dados usando o CloudFormation
 
-1. (Arquivo [shdm-item3-iot-device-simulator.template](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item3-iot-device-simulator.template))
+1. (Arquivo [shdm-item10-rds-hapifhir.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item10-rds-hapifhir.yaml))
 
-* Verificar o site oficial e pode-se baixar o Implementation Guide e Template CloudFormation
-
-
+* Observação: Por questões de custos envolvidos, não foi considerada a replicação nesse script do CloudFormation.
 
 ## Importando a Base de Dados do Hapi Fhir
 
