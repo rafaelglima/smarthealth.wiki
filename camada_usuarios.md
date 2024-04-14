@@ -31,7 +31,9 @@
 * Crie um usuário (ex.: rafaelglimashcli)
 * Crie a Access Key para cli em "Credenciais de Segurança" do Usuário
 * Baixe o .csv se quiser
-* Opcionalmente pode-se criar um usuário no AWS Identity Center (sucesso o SSO) com autenticação MFA para outras aplicações.
+* Opcionalmente: pode-se criar um usuário no AWS Identity Center (sucesso o SSO) com autenticação MFA para outras aplicações.
+* As credenciais foram efetivadas no ambiente Cloud9 mediante comando: aws configure
+* Após essa configuração foi desabilitado as credenciais padrões do Clou9 para que fique sempre do usuário que criamso
 
 # Referências
 [AWS Policy Generator] (https://awspolicygen.s3.amazonaws.com/policygen.html)
