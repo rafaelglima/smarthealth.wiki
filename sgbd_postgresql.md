@@ -19,9 +19,10 @@
 psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir
 ```
 
-### Importando o arquivo
+### Baixando o arquivo .sql e importando para o banco de dados no RDS
 
 ```
+aws s3 cp s3://arquivos-shdm/dbhapifhir.sql .
 psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir -f dbhapifhir.sql
 ```
 
@@ -38,4 +39,4 @@ psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir 
 \q : para sair
 ```
 # Referências
-[Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/)
+[Comandos S3 via Cli] (https://docs.aws.amazon.com/pt_br/cli/v1/userguide/cli-services-s3-commands.html)
