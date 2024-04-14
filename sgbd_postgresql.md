@@ -35,6 +35,7 @@ psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir 
 \x : formata a saída de uma query
 \df : lista todas as procedures do banco
 \ef <procedure> : mostra a query que constroe a procedure
+\q : para sair
 ```
 # Referências
 [Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/)
