@@ -1,0 +1,26 @@
+# Simulador IoT (IoT Device Simulator)
+
+## Criar a Stack com o Template do IoT Device Simulator 
+
+1. (Arquivo [shdm-item3-iot-device-simulator.template](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item3-iot-device-simulator.template))
+
+* Verificar o site oficial e pode-se baixar o Implementation Guide e Template CloudFormation
+* Durante o processo de criar a stack no CloudFormation adicione o e-mail que terá o acesso à Console Web.
+* Após a criação lembre-de criar os tipos de dispositivos IoT
+* Em seguida poderá criar uma Simulação (Limite de dispositivos é 100)
+
+
+## Criando os tipos de dispositivos IoT
+
+### Dispositivos de Sinais Vitais
+* Frequência Cardíaca
+* Frequência Respiratória
+* Pressão Arterial
+* Temperatura
+
+### Outros Dispositivos
+* Oximetria de Pulso
+* Glicemia
+
+# Referências
+[Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/)
