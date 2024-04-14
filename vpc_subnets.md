@@ -29,7 +29,11 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 sudo apt update
 sudo apt upgrade -y
 sudo reboot
+sudo apt install awscli
+aws configure
+[inserir as credenciais do usuário criado com acesso via cli]
 ```
+* Observação: Em um ambiente de produção, como boa prática, pode-se criar uma role com permissões específicas para serviços do AWS e anexar essa role diretamente na Instância EC2, a fim de não utilizar o aws configure, uma vez que este as credenciais ficam salvas na instância.
 
 * Instalando o Kubectl
 ```
