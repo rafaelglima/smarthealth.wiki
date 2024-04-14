@@ -35,5 +35,30 @@
 * As credenciais foram efetivadas no ambiente Cloud9 mediante comando: aws configure
 * Após essa configuração foi desabilitado as credenciais padrões do Clou9 para que fique sempre do usuário que criamso
 
+
+## Preparando o ambiente de desenvolvimento no Cloud9
+
+* Instalando os pacotes necessários
+```
+
+```
+* Criando a função lambda referente ao repositório de imagens/arquivos de sistemas médicos
+```
+mkdir lambda-users-s3
+cd lambda-users-s3
+mkdir venv
+cd venv
+virtualenv lambda-users-s3
+source lambda-users-s3/bin/activate
+cd ..
+pip install pytest
+pip install chalice
+chalice new-project
+[definir nome lambda-users-s3 e escolher ]
+[confira a codificação em]
+cd lambda-users-s3
+chalice deploy
+```
+
 # Referências
 [AWS Policy Generator] (https://awspolicygen.s3.amazonaws.com/policygen.html)
