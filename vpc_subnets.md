@@ -33,7 +33,19 @@ sudo apt install awscli
 aws configure
 [inserir as credenciais do usuário criado com acesso via cli]
 ```
-* Observação: Em um ambiente de produção, como boa prática, pode-se criar uma role com permissões específicas para serviços do AWS e anexar essa role diretamente na Instância EC2, a fim de não utilizar o aws configure, uma vez que este as credenciais ficam salvas na instância.
+* Observação: Em um ambiente de produção, como boa prática, pode-se criar uma role com permissões específicas para serviços do AWS e anexar essa role diretamente na Instância EC2, a fim de não utilizar o "aws configure" pois ficam salvas na instância.
+
+* Instalando o cliente PostgreSQL
+```
+curl -fSsL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null
+
+echo deb [arch=amd64,arm64,ppc64el signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list
+
+sudo apt update
+
+sudo apt install postgresql-client-15
+
+```
 
 * Instalando o Kubectl
 ```
