@@ -62,4 +62,5 @@ sudo mv /tmp/eksctl /usr/local/bin
 
 # Referências
 [Instalar Kubectl] (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html)
+
 [Instalar eksctl] (https://eksctl.io/installation/)
