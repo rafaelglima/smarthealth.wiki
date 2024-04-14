@@ -34,4 +34,6 @@ kubectl logs [nome_pod]
 
 [Instalar Eksctl] (https://eksctl.io/installation/)
 
+[Instalar Hapi-fhir via Docker] (https://github.com/hapifhir/hapi-fhir-jpaserver-starter)
+
 [Conversão de Docker-Compose para Kubernetes] (https://kubernetes.io/docs/tasks/configure-pod-container/translate-compose-kubernetes/)
