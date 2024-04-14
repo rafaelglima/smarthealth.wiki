@@ -40,6 +40,11 @@
 
 * Instalando os pacotes necessários
 ```
+sudo apt update
+sudo apt upgrade -y
+sudo apt install python3-pip -y
+sudo apt install python3-venv -y
+sudo apt install python3-virtualenv -y
 
 ```
 * Criando a função lambda referente ao repositório de imagens/arquivos de sistemas médicos
@@ -49,13 +54,13 @@ cd lambda-users-s3
 mkdir venv
 cd venv
 virtualenv lambda-users-s3
-source lambda-users-s3/bin/activate
+source lambda-users-s3/local/bin/activate
 cd ..
 pip install pytest
 pip install chalice
 chalice new-project
-[definir nome lambda-users-s3 e escolher ]
-[confira a codificação em]
+[definir nome lambda-users-s3 e escolher S3 Event Handler]
+[confira a codificação]
 cd lambda-users-s3
 chalice deploy
 ```
