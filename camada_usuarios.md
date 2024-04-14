@@ -8,6 +8,8 @@
 
 ## Criar o ambiente de desenvolvimento no Cloud9
 
+1. (Arquivo [shdm-item9-cloud9-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item9-cloud9-sa-east-1.yaml))
+
 * Após criar o ambiente do Cloud9, deve-se criar um usuário para acesso ao cli pelo terminal
 * Para isso acesse o IAM e crie a política de nome 'AWSFullAccess' com o seguinte json.
 * Esse código foi gerado com o AWS Policy Generator
