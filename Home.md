@@ -31,7 +31,7 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 3.3 - [Camada de Usuários - Simulador IoT](simulador_iot)
 
-### 3.4 - [Camada de Usuários - Bucket S3 e AWS Lambda](camada_usuarios)
+### 3.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
 ### 3.5 - [Camada em Névoa - Ingestão de Dados e Arquitetura Lambda](camada_em_nevoa)
 
