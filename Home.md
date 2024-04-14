@@ -1,5 +1,5 @@
 <h1 align="center">Smart Health - SHDM</h1>
-<p align="center"><i>Repositório da arquitetura dos estudos de caso utilizadas na tese de doutorado! </i></p>
+<p align="center"><i>Repositório da arquitetura dos estudos de caso utilizada na tese de doutorado! </i></p>
 
 # Sobre este projeto
 
