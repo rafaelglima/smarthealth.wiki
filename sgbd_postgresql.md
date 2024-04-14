@@ -8,9 +8,24 @@
 
 ## Importando a Base de Dados do Hapi Fhir
 
-* Observação: Essa base foi gerada via dump em uma instalação local do Hapi Fhir via Docker.
+1. (Arquivo: [dbhapifhir.sql](https://github.com/rafaelglima/smarthealth/blob/main/dbhapifhir.sql))
 
-## Alguns comandos possíveis ao conectar via psql:
+* Observação: Essa base foi gerada via dump em uma instalação local do Hapi Fhir via Docker.
+* Deve-se verificar o endereço de conexão (DBEndpoint) em Outputs da Stack criada e deve-se conectar a partir do Bastion Host.
+* Pode-se copiar o arquivo da base de dados .sql para um bucket S3 e então realizar a importação.
+
+### Realizando a conexão
+```
+psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir
+```
+
+### Importando o arquivo
+
+```
+psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir -f dbhapifhir.sql
+```
+
+### Alguns comandos possíveis ao conectar via psql:
 
 ```
 \d : usado para listar todas as tabelas do banco de dados
