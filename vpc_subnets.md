@@ -80,3 +80,5 @@ sudo mv /tmp/eksctl /usr/local/bin
 [Instalar Kubectl] (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html)
 
 [Instalar eksctl] (https://eksctl.io/installation/)
+
+[Instalar PostgreSQL Client 15] (https://www.linuxcapable.com/install-postgresql-15-on-ubuntu/)
