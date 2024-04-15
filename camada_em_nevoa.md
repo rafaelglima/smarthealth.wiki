@@ -18,11 +18,11 @@ pip install chalice
 pip install httpx
 pip install httpcore
 pip install urllib3==1.26.18
-pip install requests=2.28.2
+pip install requests==2.28.2
 pip install boto3
 pip install botocore
 pip install ipfshttpclient==0.4.12
-pip install ipfscluster=0.2.0
+pip install ipfscluster==0.2.0
 chalice new-project
 [definir nome lambda-fog-ipfs e escolher S3 Event Handler]
 [confira a codificação]
@@ -46,10 +46,25 @@ python -m pip install ipfscluster==0.2.0 -t python/
 
 zip -r layer-fog-ipfs.zip python
 
-aws lambda publish-layer-version =--layer-name layer-fog-ipfs --zip-file fileb://layer-fog-ipfs.zip --compatible-runtimes python3.1 --region sa-east-1
+aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://layer-fog-ipfs.zip --compatible-runtimes python3.10 --region sa-east-1
 
 ```
 
+### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
+```
+{
+  "version": "2.0",
+  "app_name": "lambda-sensors",
+  "stages": {
+    "dev": {
+      "api_gateway_stage": "api",
+      "subnet_ids": ["subnet-05b9cb7803b70ea48","subnet-02b31bfe88912fafd","subnet-0e90ef5df5d1e9263"],
+      "security_group_ids": ["sg-0c2b5e70b3801d141"],
+      "layers": ["arn:aws:lambda:sa-east-1:918950227115:layer:layer_lambda-sensors:4"]
+    }
+  }
+}
+```
 # Referências
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
 
