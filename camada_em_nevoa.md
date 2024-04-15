@@ -4,7 +4,7 @@
 
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
 
-### Criando a função lambda referente ao envio de arquivos para o Cluster IPFS, Cluster HapiFhir e Blockchain
+### Criando a função lambda referente ao envio de arquivos para o Cluster IPFS e informações para o Cluster HapiFhir e Blockchain
 ```
 mkdir lambda-fog-ipfs
 cd lambda-fog-ipfs
