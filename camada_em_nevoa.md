@@ -4,14 +4,14 @@
 
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
 
-## Criando a função lambda referente ao envio de arquivos para o Cluster IPFS, Cluster HapiFhir e Blockchain
+### Criando a função lambda referente ao envio de arquivos para o Cluster IPFS, Cluster HapiFhir e Blockchain
 ```
 mkdir lambda-fog-ipfs
 cd lambda-fog-ipfs
 mkdir venv
 cd venv
 virtualenv lambda-fog-ipfs
-source lambda-fog-ipfs/local/bin/activate
+source lambda-fog-ipfs/bin/activate
 cd ..
 pip install pytest
 pip install chalice
@@ -65,6 +65,69 @@ aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://
   }
 }
 ```
+
+## Criar o processo para receber dados dos sensores IoT da Camada Usuários
+
+* Após a criação do Data Kinesis Data Stream deve-se criar uma função Lambda que será acionada mediante o envio de dados
+
+### Criando a função lambda referente ao envio de medições para o Cluster HapiFhir e Blockchain
+```
+mkdir lambda-fog-ipfs
+cd lambda-fog-iot
+mkdir venv
+cd venv
+virtualenv lambda-fog-iot
+source lambda-fog-iot/bin/activate
+cd ..
+pip install pytest
+pip install chalice
+pip install httpx
+pip install httpcore
+pip install urllib3==1.26.18
+pip install requests==2.28.2
+pip install boto3
+pip install botocore
+chalice new-project
+[definir nome lambda-fog-iot e escolher Lambda Functions only]
+[confira a codificação]
+cd lambda-fog-iot
+chalice deploy
+```
+
+### Criando a Layer para adicionar à Função Lambda 
+
+```
+mkdir python
+pip cache purge
+python -m pip install httpx -t python/ && \
+python -m pip install httpcore -t python/ && \
+python -m pip install urllib3==1.26.18 -t python/ && \
+python -m pip install requests==2.28.2 -t python/ && \
+python -m pip install boto3 -t python/ && \
+python -m pip install botocore -t python/ && \
+
+zip -r layer-fog-iot.zip python
+
+aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://layer-fog-iot.zip --compatible-runtimes python3.10 --region sa-east-1
+
+```
+
+### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
+```
+{
+  "version": "2.0",
+  "app_name": "lambda-sensors",
+  "stages": {
+    "dev": {
+      "api_gateway_stage": "api",
+      "subnet_ids": ["subnet-05b9cb7803b70ea48","subnet-02b31bfe88912fafd","subnet-0e90ef5df5d1e9263"],
+      "security_group_ids": ["sg-0c2b5e70b3801d141"],
+      "layers": ["arn:aws:lambda:sa-east-1:918950227115:layer:layer_lambda-sensors:4"]
+    }
+  }
+}
+```
+
 # Referências
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
 
