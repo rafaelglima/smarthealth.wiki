@@ -51,16 +51,18 @@ aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://
 ```
 
 ### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
+
+* Deve-se alterar os ids das subredes, o id do security group e a layer com sua versão.
+
 ```
 {
   "version": "2.0",
-  "app_name": "lambda-sensors",
+  "app_name": "lambda-fog-ipfs",
   "stages": {
     "dev": {
       "api_gateway_stage": "api",
-      "subnet_ids": ["subnet-05b9cb7803b70ea48","subnet-02b31bfe88912fafd","subnet-0e90ef5df5d1e9263"],
-      "security_group_ids": ["sg-0c2b5e70b3801d141"],
-      "layers": ["arn:aws:lambda:sa-east-1:918950227115:layer:layer_lambda-sensors:4"]
+      "subnet_ids": ["subnet-07bc3f3031ccf1600","subnet-0651f5557b6a0a0bc","subnet-095efa24bfa61fdef"],
+      "layers": ["arn:aws:lambda:sa-east-1:730335447253:layer:layer-fog-ipfs:1"]
     }
   }
 }
@@ -113,16 +115,18 @@ aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://l
 ```
 
 ### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
+
+* Deve-se alterar os ids das subredes, o id do security group e a layer com sua versão.
+
 ```
 {
   "version": "2.0",
-  "app_name": "lambda-sensors",
+  "app_name": "lambda-fog-iot",
   "stages": {
     "dev": {
       "api_gateway_stage": "api",
-      "subnet_ids": ["subnet-05b9cb7803b70ea48","subnet-02b31bfe88912fafd","subnet-0e90ef5df5d1e9263"],
-      "security_group_ids": ["sg-0c2b5e70b3801d141"],
-      "layers": ["arn:aws:lambda:sa-east-1:918950227115:layer:layer_lambda-sensors:4"]
+      "subnet_ids": ["subnet-07bc3f3031ccf1600","subnet-0651f5557b6a0a0bc","subnet-095efa24bfa61fdef"],
+      "layers": ["arn:aws:lambda:sa-east-1:730335447253:layer:layer-fog-iot:1"]
     }
   }
 }
@@ -132,5 +136,7 @@ aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://l
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
 
 [Criando uma Layer] (https://repost.aws/knowledge-center/lambda-import-module-error-python)
+
+[Arquivo config.json do Chalice] (https://chalice-fei.readthedocs.io/en/latest/topics/configfile.html)
 
 [Boto3] (https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3.html)
