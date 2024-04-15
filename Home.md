@@ -43,7 +43,7 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 3.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric, AWS Lambda e API Gateway](blockchain_hyperledger)
 
-### 3.10 - [Camada em Nuvem - SIS Web](sis_web)
+### 3.10 - [Camada em Nuvem - SIS Web (Amazon EC2 + Auto Scaling + Load Balancer)](sis_web)
 
 ### 3.11 - [Codificação](codificacao) 
  * Lambda-Users-S3 (Linguagem: Python)
