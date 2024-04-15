@@ -4,6 +4,7 @@
 
 1. (Arquivo: [shdm-item8-buckets3-users.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item8-buckets3-users.yaml))
 
+* Antes de criar o bucket, crie uma chave no KMS e altere no arquivo acima (KMS-KEY-ARN).
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
 
 ## Criar o ambiente de desenvolvimento no Cloud9
