@@ -1,0 +1,55 @@
+# Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda
+
+## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
+
+* Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
+
+## Criando a função lambda referente ao envio de arquivos para o Cluster IPFS, Cluster HapiFhir e Blockchain
+```
+mkdir lambda-fog-ipfs
+cd lambda-fog-ipfs
+mkdir venv
+cd venv
+virtualenv lambda-fog-ipfs
+source lambda-fog-ipfs/local/bin/activate
+cd ..
+pip install pytest
+pip install chalice
+pip install httpx
+pip install httpcore
+pip install urllib3==1.26.18
+pip install boto3
+pip install botocore
+pip install requests=2.28.2
+pip install ipfshttpclient==0.4.12
+pip install ipfscluster=0.2.0
+chalice new-project
+[definir nome lambda-fog-ipfs e escolher S3 Event Handler]
+[confira a codificação]
+cd lambda-fog-ipfs
+chalice deploy
+```
+
+### Criando a Layer para adicionar à Função Lambda 
+
+```
+mkdir python
+python -m  pip install httpx -t python/ && \
+python -m  pip install httpcore -t python/ && \
+python -m  pip install urllib3==1.26.18 -t python/ && \
+python -m  pip install boto3 -t python/ && \
+python -m  pip install botocore -t python/ && \
+python -m  pip install requests=2.28.2 -t python/ && \
+python -m  pip install ipfshttpclient==0.4.12 -t python/ && \
+python -m  pip install ipfscluster=0.2.0 -t python/
+
+zip -r layer-fog-ipfs.zip python
+
+aws lambda publish-layer-version =--layer-name layer-fog-ipfs --zip-file fileb://layer-fog-ipfs.zip --compatible-runtimes python3.1 --region sa-east-1
+
+```
+
+# Referências
+[IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
+
+[Boto3] (https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3.html)
