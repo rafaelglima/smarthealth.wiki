@@ -45,7 +45,7 @@ sudo apt upgrade -y
 sudo apt install python3-pip -y
 sudo apt install python3-venv -y
 sudo apt install python3-virtualenv -y
-
+sudo pip install virtualenv==20.25.0
 ```
 * Criando a função lambda referente ao repositório de imagens/arquivos de sistemas médicos
 ```
@@ -54,7 +54,7 @@ cd lambda-users-s3
 mkdir venv
 cd venv
 virtualenv lambda-users-s3
-source lambda-users-s3/local/bin/activate
+source lambda-users-s3/bin/activate
 cd ..
 pip install pytest
 pip install chalice
