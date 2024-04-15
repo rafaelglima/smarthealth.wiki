@@ -377,5 +377,52 @@ peer chaincode query -C channelsh -n smarthealthcc -c '{"Args":["QueryAllSensorM
 peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C channelsh -n smarthealthcc --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"CreateSensorMeasurement","Args":["1","2", "3", "4", "5", "6", "7"]}'
 ```
 
+## Criando a função lambda (api em nodejs) referente ao recebimento de informações da Camada em Névoa e para invocação do Chaincode
+```
+mkdir lambda-cloud-bc
+cd lambda-cloud-bc
+npm install serverless -g
+serverless create --template aws-nodejs --path .
+serverless deploy -v
+```
+
+### Criando as Layers para adicionar à Função Lambda 
+
+* Observação: Devido ao tamanho das bibliotecas foi necessário dividir em duas layers. 
+
+```
+[separe as bibliotecas da pasta nodejs em duas pastas nodejs]
+zip -r layer1-cloud-bc.zip nodejs
+zip -r layer2-cloud-bc.zip nodejs
+aws lambda publish-layer-version --layer-name layer1-cloud-bc --zip-file fileb://layer1-cloud-bc.zip --compatible-runtimes nodejs18.x --region us-east-1
+aws lambda publish-layer-version --layer-name layer2-cloud-bc --zip-file fileb://layer2-cloud-bc.zip --compatible-runtimes nodejs18.x --region us-east-1
+
+```
+
+### Adicionar na role da lambda criada uma Policy para permitir a mudança de VPC da função lambda
+
+* Após implantar a função deve-se alterar a VPC dela para a VPC que criamos na Camada em Nuvem (10.20.0.16/0)
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:CreateNetworkInterface",
+        "ec2:DeleteNetworkInterface",
+        "ec2:DescribeInstances",
+        "ec2:AttachNetworkInterface"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 # Referências
 [Usando a rede test_network] (https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)
+
+[Lambda Limits (Cinco Layers/Tamanho Lambda)] (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)
