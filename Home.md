@@ -33,7 +33,7 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 3.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
-### 3.5 - [Camada em Névoa - Ingestão de Dados e Arquitetura Lambda](camada_em_nevoa)
+### 3.5 - [Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda](camada_em_nevoa)
 
 ### 3.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
@@ -41,11 +41,13 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 3.8 - [Camada em Nuvem - Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
 
-### 3.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric](blockchain_hyperledger)
+### 3.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric, AWS Lambda e API Gateway](blockchain_hyperledger)
 
-### 3.10 - [Codificação](codificacao) 
+### 3.10 - [Camada em Nuvem - SIS Web](sis_web)
+
+### 3.11 - [Codificação](codificacao) 
  * Lambda-Users-S3 (Linguagem: Python)
- * Lambda-Fog-Sensors (Linguagem: Python)
+ * Lambda-Fog-IoT (Linguagem: Python)
  * Lambda-Fog-IPFS (Linguagem: Python)
  * Lambda-Cloud-BC (Linguagem: Node.js)
  * Chaincode SmartHealthCC (Linguagem: Go)
