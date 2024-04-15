@@ -6,6 +6,8 @@
 
 ## Criando a função lambda referente ao envio de arquivos para o Cluster IPFS, Cluster HapiFhir e Blockchain
 ```
+pip install virtualenv==20.25.0
+
 mkdir lambda-fog-ipfs
 cd lambda-fog-ipfs
 mkdir venv
@@ -15,9 +17,9 @@ source lambda-fog-ipfs/local/bin/activate
 cd ..
 pip install pytest
 pip install chalice
+pip install urllib3==1.26.18
 pip install httpx
 pip install httpcore
-pip install urllib3==1.26.18
 pip install boto3
 pip install botocore
 pip install requests=2.28.2
@@ -34,14 +36,16 @@ chalice deploy
 
 ```
 mkdir python
-python -m  pip install httpx -t python/ && \
-python -m  pip install httpcore -t python/ && \
-python -m  pip install urllib3==1.26.18 -t python/ && \
-python -m  pip install boto3 -t python/ && \
-python -m  pip install botocore -t python/ && \
-python -m  pip install requests=2.28.2 -t python/ && \
-python -m  pip install ipfshttpclient==0.4.12 -t python/ && \
-python -m  pip install ipfscluster=0.2.0 -t python/
+pip cache purge
+python -m pip install httpx -t python/ && \
+python -m pip install httpcore -t python/ && \
+python -m pip install boto3 -t python/ && \
+python -m pip install botocore -t python/ && \
+python -m pip install ipfshttpclient==0.4.12 -t python/ && \
+python -m pip install ipfscluster==0.2.0 -t python/
+
+python -m pip install urllib3==1.26.18 -t python/ && \
+
 
 zip -r layer-fog-ipfs.zip python
 
@@ -51,5 +55,7 @@ aws lambda publish-layer-version =--layer-name layer-fog-ipfs --zip-file fileb:/
 
 # Referências
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
+
+[Criando uma Layer] (https://repost.aws/knowledge-center/lambda-import-module-error-python)
 
 [Boto3] (https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3.html)
