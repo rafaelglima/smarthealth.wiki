@@ -106,7 +106,7 @@ python -m pip install httpcore -t python/ && \
 python -m pip install urllib3==1.26.18 -t python/ && \
 python -m pip install requests==2.28.2 -t python/ && \
 python -m pip install boto3 -t python/ && \
-python -m pip install botocore -t python/ && \
+python -m pip install botocore -t python/
 
 zip -r layer-fog-iot.zip python
 
