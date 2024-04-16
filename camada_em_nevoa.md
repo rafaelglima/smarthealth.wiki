@@ -41,6 +41,26 @@
 }
 ```
 
+## Criar o tópico no cluster msk antes de criar o envio para o Kinesis Firehose.
+
+```
+# sudo apt-get install openjdk-11-jdk
+# wget https://archive.apache.org/dist/kafka/3.5.1/kafka_2.13-3.5.1.tgz
+# tar -xzf kafka_2.13-3.5.1.tgz
+# cd kafka_2.13-3.5.1/libs
+# wget https://github.com/aws/aws-msk-iam-auth/releases/download/v1.1.1/aws-msk-iam-auth-1.1.1-all.jar
+# cd ../bin/
+# touch client.properties
+# vi client.properties
+[Adicione as linhas abaixo no arquivo]
+security.protocol=SASL_SSL
+sasl.mechanism=AWS_MSK_IAM
+sasl.jaas.config=software.amazon.msk.auth.iam.IAMLoginModule required;
+sasl.client.callback.handler.class=software.amazon.msk.auth.iam.IAMClientCallbackHandler
+
+./kafka-topics.sh --create --bootstrap-server b-3.shdmmsk.7cknv6.c4.kafka.sa-east-1.amazonaws.com:9098 --command-config client.properties --replication-factor 3 --partitions 1 --topic topic-shdm
+```
+
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
 
 1. (Arquivo: [shdm-item14-buckets3-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item14-buckets3-fog.yaml))
@@ -180,7 +200,9 @@ aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://l
 
 # Referências
 
-[Create Cluster Amazon MSK] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/create-cluster.html)
+[Criar Cluster Amazon MSK] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/create-cluster.html)
+
+[Criar um tópico no Amazon MSK] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/create-topic.html)
 
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
 
