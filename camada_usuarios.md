@@ -67,5 +67,42 @@ cd lambda-users-s3
 chalice deploy
 ```
 
+## Criando a Layer para adicionar à Função Lambda 
+
+```
+mkdir python
+pip cache purge
+python -m pip install httpx -t python/ && \
+python -m pip install httpcore -t python/ && \
+python -m pip install urllib3==1.26.18 -t python/ && \
+python -m pip install requests==2.28.2 -t python/ && \
+python -m pip install boto3 -t python/ && \
+python -m pip install botocore -t python/ && \
+python -m pip install confluent_kafka -t python/ 
+
+zip -r layer-users-s3.zip python
+
+aws lambda publish-layer-version --layer-name layer-users-s3 --zip-file fileb://layer-users-s3.zip --compatible-runtimes python3.10 --region sa-east-1
+
+```
+
+### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
+
+* Deve-se alterar os ids das subredes, o id do security group e a layer com sua versão.
+
+```
+{
+  "version": "2.0",
+  "app_name": "lambda-fog-ipfs",
+  "stages": {
+    "dev": {
+      "api_gateway_stage": "api",
+      "subnet_ids": ["subnet-061f1004db1eb262d","subnet-0c9c052579959e058","subnet-02e5e36c5aba9937a"],
+      "layers": ["arn:aws:lambda:sa-east-1:730335447253:layer:layer-users-s3:1"]
+    }
+  }
+}
+```
+
 # Referências
 [AWS Policy Generator] (https://awspolicygen.s3.amazonaws.com/policygen.html)
