@@ -29,7 +29,11 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 sudo apt update
 sudo apt upgrade -y
 sudo reboot
-sudo apt install awscli
+
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+
 aws configure
 [inserir as credenciais do usuário criado com acesso via cli]
 ```
@@ -77,6 +81,8 @@ sudo mv /tmp/eksctl /usr/local/bin
 2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
 
 # Referências
+[Instalar AWS Cli] (https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+
 [Instalar Kubectl] (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html)
 
 [Instalar eksctl] (https://eksctl.io/installation/)
