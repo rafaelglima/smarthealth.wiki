@@ -43,7 +43,12 @@
 
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
 
-* Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
+1. (Arquivo: [shdm-item14-buckets3-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item14-buckets3-fog.yaml))
+
+* Antes de criar o bucket, crie uma chave no KMS e altere no arquivo acima (KMS-KEY-ARN). Ao criar essa chave deve-se atribuir a permissão para a role da função lambda (via console do KMS).
+* Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket que foram inseridos pelo Amazon Kinesis Firehose.
+* Essa função Lambda será responsável pela transformação dos dados e envio para a Camada em Nuvem.
+
 
 ### Criando a função lambda referente ao envio de arquivos para o Cluster IPFS e informações para o Cluster HapiFhir e Blockchain
 ```
