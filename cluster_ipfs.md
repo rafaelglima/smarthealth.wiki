@@ -3,7 +3,7 @@
 ## Comando para criação do cluster EKS a partir do Bastion Host
 
 ```
-eksctl create cluster --name ipfs-cluster --region us-east-1 --version 1.28 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
+eksctl create cluster --name ipfs-cluster --region us-east-1 --version 1.29 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
 
 ```
 Após a criação das duas stacks no CloudFormation a partir do comando acima, adicione via IAM na ROLE eksctl-ipfs-cluster-nodegroup-work a POLICY AmazonElasticFileSystemFullAccess.
