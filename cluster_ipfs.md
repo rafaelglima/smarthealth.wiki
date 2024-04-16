@@ -6,7 +6,7 @@
 eksctl create cluster --name ipfs-cluster --region us-east-1 --version 1.29 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
 
 ```
-Após a criação das duas stacks no CloudFormation a partir do comando acima, adicione via IAM na ROLE eksctl-ipfs-cluster-nodegroup-work a POLICY AmazonElasticFileSystemFullAccess.
+* Após a criação das duas stacks no CloudFormation a partir do comando acima, adicione via IAM na ROLE eksctl-ipfs-cluster-nodegroup-work a POLICY AmazonElasticFileSystemFullAccess.
 
 ### Habilita a conexão do cluster para o gerenciamento via console
 ```
@@ -40,13 +40,14 @@ Link: https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-control
 ```
 CLUSTER=ipfs-cluster && \
 ACCOUNT_ID=$(aws sts get-caller-identity --query "Account" --output text) && \
-REGION=$(aws configure get region) && \
+REGION=us-east-1 && \
 curl -O https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v2.5.4/docs/install/iam_policy.json && \
 aws iam create-policy \
 --policy-name AWSLoadBalancerControllerIAMPolicy \
 --policy-document file://iam_policy.json && \
 eksctl utils associate-iam-oidc-provider --region=$REGION --cluster=$CLUSTER --approve && \
 eksctl create iamserviceaccount \
+--region=$REGION \
 --cluster=$CLUSTER \
 --namespace=kube-system \
 --name=aws-load-balancer-controller \
@@ -68,7 +69,7 @@ Link: https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html
 
 ```
 ACCOUNT_ID=$(aws sts get-caller-identity --query "Account" --output text) && \
-REGION=$(aws configure get region) && \
+REGION=us-east-1 && \
 curl -O https://raw.githubusercontent.com/kubernetes-sigs/aws-efs-csi-driver/master/docs/iam-policy-example.json && \
 aws iam create-policy \
 --policy-name AmazonEKS_EFS_CSI_Driver_Policy \
