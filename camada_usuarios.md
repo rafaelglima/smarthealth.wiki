@@ -60,6 +60,13 @@ cd ..
 pip install pytest
 pip install chalice
 pip install confluent_kafka
+pip install httpx 
+pip install httpcore
+pip install urllib3==1.26.18
+pip install requests==2.28.2
+pip install boto3
+pip install botocore
+pip install confluent_kafka
 chalice new-project
 [definir nome lambda-users-s3 e escolher S3 Event Handler]
 [confira a codificação]
