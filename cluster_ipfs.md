@@ -107,7 +107,7 @@ kubectl get pod -n kube-system -l "app.kubernetes.io/name=aws-efs-csi-driver,app
 1. (Arquivo: [shdm-item13-cognito-ipfs.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item13-cognito-ipfs.yaml))
 
 * O objetivo de implantar o cognito é adicionar uma camada de segurança de acesso ao IPFS.
-* Antes de criar o certificado foi criado uma zona de dns para o domínio registrado previamente utilizando o serviço Route 53 (ex.: fhircloud.com.br)
+* Antes de criar o certificado foi criado uma zona de dns para o domínio registrado previamente utilizando o serviço Route 53 (ex.: fhircloud.com.br) e adicionado o registro da geração do certificado (ex.: ipfs-gateway.fhircloud.com.br).
 * Certificado digital criado a partir do script do Cloud Formation acima.
 
 #### Criando usuário do Cognito:
