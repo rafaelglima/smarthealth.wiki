@@ -18,7 +18,7 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 
 * Deve-se alterar as informações nos arquivos como endpoints, subredes e etc.
 ```
-kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml,hapi-hpa1.yaml
+kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
 ```
 
 ### Verifica os status de: nodes, serviço, deployment e pods, respectivamente:
@@ -29,9 +29,24 @@ kubectl get deployment
 kubectl get pod
 ```
 
+### Para escalar horizontalmente
+```
+kubectl create -f hapifhir-hpa1.yaml
+```
+
 ### Verificação de logs dos pods
 ```
 kubectl logs [nome_pod]
+```
+
+### (EM CASO DE DESPROVISIONAR)
+```
+kubectl delete ingress
+kubectl delete deployment
+kubectl delete svc 
+kubectl delete configmap
+kubectl delete storageclass
+kubectl delete pvc
 ```
 
 # Referências
