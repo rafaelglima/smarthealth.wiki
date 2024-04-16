@@ -83,8 +83,8 @@ python -m pip install httpx -t python/ && \
 python -m pip install httpcore -t python/ && \
 python -m pip install urllib3==1.26.18 -t python/ && \
 python -m pip install requests==2.28.2 -t python/ && \
-python -m pip install boto3 -t python/ && \
-python -m pip install botocore -t python/ && \
+python -m pip install boto3 --no-deps -t python/ && \
+python -m pip install botocore --no-deps -t python/ && \
 python -m pip install confluent_kafka -t python/ 
 
 zip -r layer-users-s3.zip python
