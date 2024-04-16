@@ -1,5 +1,71 @@
 # Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda
 
+## Configurando o Amazon MSK (Cluster Apache Kafka)
+
+* Embora seja possível utilizar outro serviço similar como o Amazon Data Kinesis Data Stream, optou-se pelo Apache Kafka gerenciado pela AWS uma vez que é possível definir a subredes, o que tornaria o ambiente mais próximo de um cenário em uma rede Fog local.
+
+* Foi criado o cluster Amazon MSK utilizando o arquivo via Cloud Formation.
+
+* Logo após foi necessário criar uma Policy no IAM para que seja possível realizar a integração com o S3 via Amazon Firehose.
+* Lembre-se de verificar / alterar os Resources.
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "kafka-cluster:Connect",
+                "kafka-cluster:AlterCluster",
+                "kafka-cluster:DescribeCluster"
+            ],
+            "Resource": [
+                "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/9f343d8f-87b6-42c5-8da3-6547b7fa23a2-4"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "kafka-cluster:DescribeTopic",
+                "kafka-cluster:CreateTopic",
+                "kafka-cluster:WriteData",
+                "kafka-cluster:ReadData"
+            ],
+            "Resource": [
+                "arn:aws:kafka:sa-east-1:730335447253:topic/shdm-item11-msk-sa-east-1/9f343d8f-87b6-42c5-8da3-6547b7fa23a2-4/topic-shdm"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "kafka-cluster:AlterGroup",
+                "kafka-cluster:DescribeGroup"
+            ],
+            "Resource": [
+                "arn:aws:kafka:sa-east-1:730335447253:group/shdm-item11-msk-sa-east-1/9f343d8f-87b6-42c5-8da3-6547b7fa23a2-4/group-shdm"
+            ]
+        }
+    ]
+}
+```
+
+### Criar Policy e Vincular à Role para permissão do Firehose
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "kafka:CreateVpcConnection",
+            "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/9f343d8f-87b6-42c5-8da3-6547b7fa23a2-4"
+        }
+    ]
+}
+```
+
+
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
 
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
@@ -133,6 +199,9 @@ aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://l
 ```
 
 # Referências
+
+[Create Cluster Amazon MSK] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/create-cluster.html)
+
 [IPFS Cluster API] (https://clearos.gitlab.io/clearfoundation/py-ipfs-cluster-api/client.html)
 
 [Criando uma Layer] (https://repost.aws/knowledge-center/lambda-import-module-error-python)
