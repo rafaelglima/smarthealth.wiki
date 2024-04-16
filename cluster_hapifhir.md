@@ -4,7 +4,7 @@
 * Deve-se substituir os ids das subredes.
 
 ```
-eksctl create cluster --name hapifhir --region us-east-1 --version 1.28 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
+eksctl create cluster --name hapifhir --region us-east-1 --version 1.29 --vpc-public-subnets [subnet1-id],[subnet2-id],[subnet3-id] --node-type t3.medium --nodegroup-name workers --nodes 2 --nodes-min 1 --nodes-max 3 --managed
 
 ```
 ### Habilita a conexão do cluster para o gerenciamento via console
@@ -18,7 +18,7 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 
 * Deve-se alterar as informações nos arquivos como endpoints, subredes e etc.
 ```
-kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
+kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml,hapi-hpa1.yaml
 ```
 
 ### Verifica os status de: nodes, serviço, deployment e pods, respectivamente:
