@@ -59,6 +59,7 @@ source lambda-users-s3/bin/activate
 cd ..
 pip install pytest
 pip install chalice
+pip install confluent_kafka
 chalice new-project
 [definir nome lambda-users-s3 e escolher S3 Event Handler]
 [confira a codificação]
