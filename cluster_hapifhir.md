@@ -16,6 +16,7 @@ aws eks update-kubeconfig --name hapifhir --region us-east-1
 
 1. (Arquivos: [arquivos-hapifhir](https://github.com/rafaelglima/smarthealth/tree/main/arquivos-hapifhir)) 
 
+* Deve-se alterar as informações nos arquivos como endpoints, subredes e etc.
 ```
 kubectl apply -f hapifhir-service.yaml,hapifhir-deployment.yaml,hapi-configmap.yaml
 ```
