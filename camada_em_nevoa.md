@@ -136,7 +136,7 @@ aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://
 
 ## Criar o processo para receber dados dos sensores IoT da Camada Usuários
 
-* Após a criação do Data Kinesis Data Stream deve-se criar uma função Lambda que será acionada mediante o envio de dados
+* Após a criação do Amazon MSK (Apache Kafka) deve-se criar uma função Lambda que será acionada mediante o envio de dados
 
 ### Criando a função lambda referente ao envio de medições para o Cluster HapiFhir e Blockchain
 ```
