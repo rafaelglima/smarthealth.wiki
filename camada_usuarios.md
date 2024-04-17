@@ -67,6 +67,9 @@ pip install requests==2.28.2
 pip install boto3
 pip install botocore
 pip install confluent_kafka
+pip install aws-msk-iam-sasl-signer-python
+pip install sockets
+pip install kafka-python
 chalice new-project
 [definir nome lambda-users-s3 e escolher S3 Event Handler]
 [confira a codificação]
@@ -85,7 +88,10 @@ python -m pip install urllib3==1.26.18 -t python/ && \
 python -m pip install requests==2.28.2 -t python/ && \
 python -m pip install boto3 --no-deps -t python/ && \
 python -m pip install botocore --no-deps -t python/ && \
-python -m pip install confluent_kafka -t python/ 
+python -m pip install confluent_kafka -t python/ && \
+python -m pip install aws-msk-iam-sasl-signer-python -t python/ && \
+python -m pip install sockets -t python/ && \
+python -m pip install kafka-python -t python/
 
 zip -r layer-users-s3.zip python
 
