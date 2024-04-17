@@ -102,6 +102,7 @@ aws lambda publish-layer-version --layer-name layer-users-s3 --zip-file fileb://
 ### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
 
 * Deve-se alterar os ids das subredes, o id do security group e a layer com sua versão.
+* Deve-se criar um Endpoint (VPC Endpoint) para que a Lambda da VPC de usuários se comunique com o S3.
 
 ```
 {
