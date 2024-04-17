@@ -8,6 +8,8 @@
 
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
+* Observação: Habilitei o ipv6 na VPC / subredes para o devido roteamento das funções lambdas.
+
 ### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) 
 
 1. (Arquivo: [shdm-item2-vpc-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item2-vpc-us-east-1.yaml))
