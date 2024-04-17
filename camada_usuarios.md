@@ -89,7 +89,7 @@ python -m pip install requests==2.28.2 -t python/ && \
 python -m pip install boto3 --no-deps -t python/ && \
 python -m pip install botocore --no-deps -t python/ && \
 python -m pip install confluent_kafka -t python/ && \
-python -m pip install aws-msk-iam-sasl-signer-python -t python/ && \
+python -m pip install aws-msk-iam-sasl-signer-python --no-deps -t python/ && \
 python -m pip install sockets -t python/ && \
 python -m pip install kafka-python -t python/
 
