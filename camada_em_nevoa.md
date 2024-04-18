@@ -136,7 +136,11 @@ aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://
 
 ## Criar o processo para receber dados dos sensores IoT da Camada Usuários
 
-* Após a criação do Amazon MSK (Apache Kafka) deve-se criar uma função Lambda que será acionada mediante o envio de dados
+* Após a criação do Amazon MSK (Apache Kafka) deve-se criar as Roles para cada tipo de sensor do IoT Device Simulator no IoT Core (e criar a VPC Destination) para o envio dos dados dos sensores para o Amazon MSK.
+* Além disso, deve-se criar no Amazon MSK a integração de Delivery pro S3.
+* Depois deve-se criar uma função Lambda que será acionada mediante o envio de dados do Firehose para o Data Lake S3.
+
+### ----
 
 ### Criando a função lambda referente ao envio de medições para o Cluster HapiFhir e Blockchain
 ```
