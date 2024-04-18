@@ -215,3 +215,5 @@ aws lambda publish-layer-version --layer-name layer-fog-iot --zip-file fileb://l
 [Arquivo config.json do Chalice] (https://chalice-fei.readthedocs.io/en/latest/topics/configfile.html)
 
 [Boto3] (https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3.html)
+
+[Criando Policy e Role Iot-MSK para VPC Destination](https://aws.amazon.com/blogs/iot/how-to-integrate-aws-iot-core-with-amazon-msk/)
