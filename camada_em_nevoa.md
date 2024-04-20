@@ -22,7 +22,7 @@
         "kafka:DescribeCluster",
         "kafka:DescribeClusterV2"
       ],
-      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-msk/58613a22-80a0-4955-9122-9b73b3c9de77-4"
+      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/8c2a80a9-6321-4915-ac4d-80ef82dc30fc-4"
     },
     {
       "Effect": "Allow",
@@ -35,7 +35,7 @@
         "kafka:DescribeCluster",
         "kafka:DescribeClusterV2"
       ],
-      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-msk/58613a22-80a0-4955-9122-9b73b3c9de77-4"
+      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/8c2a80a9-6321-4915-ac4d-80ef82dc30fc-4"
     }
   ]
 }
@@ -58,7 +58,7 @@ sasl.mechanism=AWS_MSK_IAM
 sasl.jaas.config=software.amazon.msk.auth.iam.IAMLoginModule required;
 sasl.client.callback.handler.class=software.amazon.msk.auth.iam.IAMClientCallbackHandler
 
-./kafka-topics.sh --create --bootstrap-server b-3.shdmmsk.7cknv6.c4.kafka.sa-east-1.amazonaws.com:9098 --command-config client.properties --replication-factor 3 --partitions 1 --topic topic-shdm
+./kafka-topics.sh --create --bootstrap-server 1.shdmitem11msksaeast1.b931ho.c4.kafka.sa-east-1.amazonaws.com:9098 --command-config client.properties --replication-factor 3 --partitions 1 --topic topic-shdm
 ```
 
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
