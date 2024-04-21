@@ -41,6 +41,12 @@
 }
 ```
 
+## Criar o tópico no cluster msk antes de enviar para a função lambda
+[Criando topico] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
+```
+
+```
+
 ## Criar o tópico no cluster msk antes de criar o envio para o Kinesis Firehose.
 
 ```
