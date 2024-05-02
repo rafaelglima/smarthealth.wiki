@@ -5,66 +5,31 @@
 * Embora seja possível utilizar outro serviço similar como o Amazon Data Kinesis Data Stream, optou-se pelo Apache Kafka gerenciado pela AWS uma vez que é possível definir a subredes, o que tornaria o ambiente mais próximo de um cenário em uma rede Fog local.
 
 * Foi criado o cluster Amazon MSK utilizando o arquivo via Cloud Formation.
-* Logo após foi preciso habilitar via console o "turn on multi-VPC connectivity" e habilitar em "edit Cluster policy" a permissão para o firehose. Pode-se adicionar também as contas que possuem permissão para gerenciar o cluster msk.
 
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::730335447253:root"
-      },
-      "Action": [
-        "kafka:CreateVpcConnection",
-        "kafka:GetBootstrapBrokers",
-        "kafka:DescribeCluster",
-        "kafka:DescribeClusterV2"
-      ],
-      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/8c2a80a9-6321-4915-ac4d-80ef82dc30fc-4"
-    },
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "Service": "firehose.amazonaws.com"
-      },
-      "Action": [
-        "kafka:CreateVpcConnection",
-        "kafka:GetBootstrapBrokers",
-        "kafka:DescribeCluster",
-        "kafka:DescribeClusterV2"
-      ],
-      "Resource": "arn:aws:kafka:sa-east-1:730335447253:cluster/shdm-item11-msk-sa-east-1/8c2a80a9-6321-4915-ac4d-80ef82dc30fc-4"
-    }
-  ]
-}
-```
+* Configurações conforme o link:
+[IoT com MSK] (https://aws.amazon.com/blogs/iot/how-to-integrate-aws-iot-core-with-amazon-msk/)
 
 ## Criar o tópico no cluster msk antes de enviar para a função lambda
 [Criando topico] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
-```
+
+Importante definir a quantidade de partições.
 
 ```
+export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/kafka_2.13-3.5.1/bin/users_jaas.conf
 
-## Criar o tópico no cluster msk antes de criar o envio para o Kinesis Firehose.
+./kafka-topics.sh --create --bootstrap-server b-3.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 3 --partitions 10 --topic topic-shdm
+
+
+./kafka-console-consumer.sh --bootstrap-server b-3.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096 --consumer.config client_sasl.properties --topic topic-shdm
 
 ```
-# sudo apt-get install openjdk-11-jdk
-# wget https://archive.apache.org/dist/kafka/3.5.1/kafka_2.13-3.5.1.tgz
-# tar -xzf kafka_2.13-3.5.1.tgz
-# cd kafka_2.13-3.5.1/libs
-# wget https://github.com/aws/aws-msk-iam-auth/releases/download/v1.1.1/aws-msk-iam-auth-1.1.1-all.jar
-# cd ../bin/
-# touch client.properties
-# vi client.properties
-[Adicione as linhas abaixo no arquivo]
-security.protocol=SASL_SSL
-sasl.mechanism=AWS_MSK_IAM
-sasl.jaas.config=software.amazon.msk.auth.iam.IAMLoginModule required;
-sasl.client.callback.handler.class=software.amazon.msk.auth.iam.IAMClientCallbackHandler
 
-./kafka-topics.sh --create --bootstrap-server 1.shdmitem11msksaeast1.b931ho.c4.kafka.sa-east-1.amazonaws.com:9098 --command-config client.properties --replication-factor 3 --partitions 1 --topic topic-shdm
+## Criar a rule para rotear mensagens do IoT Core pro MSK.
+
+```
+${get_secret('AmazonMSK_chave', 'SecretString', 'username', 'arn:aws:iam::730335447253:role/iot-role-msk')}
+
+${get_secret('AmazonMSK_chave', 'SecretString', 'password', 'arn:aws:iam::730335447253:role/iot-role-msk')}
 ```
 
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
