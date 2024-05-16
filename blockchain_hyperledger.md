@@ -388,9 +388,11 @@ serverless deploy -v
 
 ### Criando as Layers para adicionar à Função Lambda 
 
-* Observação: Devido ao tamanho das bibliotecas foi necessário dividir em duas layers. 
+Observações: 
+* Devido ao tamanho das bibliotecas foi necessário dividir em duas layers as bibliotecas.
 * Ao compactar a pasta node_modules precisar estar dentro de uma pasta chamada nodejs
 * As bibliotecas necessárias instaladas via npm install são: express, body-parser, @grpc/grpc-js, serverless, serverless-http, fs, path
+* Foi preciso habilitar na VpcSH da camada em nuvem "Enable DNS resolution" e "Enable DNS hostnames".
 ```
 [separe as bibliotecas da pasta nodejs em duas pastas nodejs]
 zip -r l1-cloud-bc.zip nodejs
