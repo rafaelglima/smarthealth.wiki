@@ -8,7 +8,9 @@
 
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
-* Observação: Habilitei o ipv6 nas VPCs / subredes das Camadas Usuários e Névoa para o devido roteamento das funções lambdas.
+Observações: 
+* Habilitar o ipv6 nas VPCs / subredes das Camadas Usuários e Névoa para o devido roteamento das funções lambdas.
+* Habilitar nas VPCs os Hosts DNS Resolution e Hosts DNS Hostnames.
 
 ### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) 
 
