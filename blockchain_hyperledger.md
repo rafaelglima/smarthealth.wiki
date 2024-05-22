@@ -399,7 +399,7 @@ node --version
 ```
 mkdir lambda-cloud-bc
 cd lambda-cloud-bc
-npm install serverless -g
+npm -g install serverless@3
 serverless create --template aws-nodejs --path .
 serverless deploy -v
 ```
