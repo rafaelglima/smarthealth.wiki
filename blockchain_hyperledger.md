@@ -378,6 +378,24 @@ peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.exa
 ```
 
 ## Criando a função lambda (api em nodejs) referente ao recebimento de informações da Camada em Névoa e para invocação do Chaincode
+
+Observações:
+* Instalar antes o nvm (https://github.com/nvm-sh/nvm)
+```
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+```
+* Instalar e usar via NVM o node 18.2.20
+```
+nvm ls-remote
+nvm install 18.20.3
+nvm use 18.20.3
+node --version
+```
+### Criando a função lambda
 ```
 mkdir lambda-cloud-bc
 cd lambda-cloud-bc
