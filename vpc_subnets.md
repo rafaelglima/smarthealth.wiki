@@ -9,8 +9,9 @@
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
 Observações: 
-* Habilitar o ipv6 nas VPCs / subredes das Camadas Usuários e Névoa para o devido roteamento das funções lambdas.
 * Habilitar nas VPCs os Hosts DNS Resolution e Hosts DNS Hostnames.
+* Para uma função Lambda conseguir conectividade com destino à Internet deve-se criar um NAT Gateway (isso será necessário para a Lambda que acessará por exemplo a API na camada em nuvem). 
+* Deve-se criar o Nat Gateway em uma rede pública e então na tabela de roteamento da rede privada apontar a rota padrão saindo pelo Nat Gateway.
 
 ### Código CloudFormation para a VPC da Camada em Nuvem (Cloud Layer) 
 
