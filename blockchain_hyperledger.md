@@ -420,7 +420,7 @@ aws lambda publish-layer-version --layer-name l2-cloud-bc --zip-file fileb://l2-
 
 ```
 
-### Adicionar na role da lambda criada uma Policy para permitir a mudança de VPC da função lambda e também criar a role que permite a Lambda realizar ações na Blockchain
+### Adicionar na role da lambda criada uma Policy para permitir a mudança de VPC da função lambda e também criar a role que permite a Lambda realizar ações na Blockchain [Role IAM para Cliente Hyperledger]
 
 * Lembrar de aumentar o timeout da Função Lambda em suas configurações
 * Após implantar a função deve-se alterar a VPC dela para a VPC que criamos na Camada em Nuvem (10.20.0.16/0)
@@ -446,6 +446,8 @@ aws lambda publish-layer-version --layer-name l2-cloud-bc --zip-file fileb://l2-
 
 # Referências
 [Passo Preparar Blockchain no Amazon] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-get-started-tutorial.html)
+
+[Role IAM para Cliente Hyperledger] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/security_iam_hyperledger_ec2_client.html)
 
 [Exemplo de aplicação JS para Blockchain] (https://github.com/hyperledger/fabric-samples/blob/release-2.2/asset-transfer-basic/application-javascript/app.js)
 
