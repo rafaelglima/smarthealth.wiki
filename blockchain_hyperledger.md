@@ -409,8 +409,8 @@ serverless deploy -v
 Observações: 
 * Devido ao tamanho das bibliotecas foi necessário dividir em duas layers as bibliotecas.
 * Ao compactar a pasta node_modules precisar estar dentro de uma pasta chamada nodejs
-* As bibliotecas necessárias instaladas via npm install são: express, body-parser, @grpc/grpc-js, serverless, serverless-http, fs, path
-* Foi preciso habilitar na VpcSH da camada em nuvem "Enable DNS resolution" e "Enable DNS hostnames".
+* As bibliotecas necessárias instaladas via npm install são: express, body-parser, @grpc/grpc-js, serverless, serverless-http, fs, path, fabric-network, fabric-ca-client
+* Foi preciso habilitar na VpcSH da camada em nuvem "Enable DNS resolution" e "Enable DNS hostnames"
 ```
 [separe as bibliotecas da pasta nodejs em duas pastas nodejs]
 zip -r l1-cloud-bc.zip nodejs
@@ -420,8 +420,9 @@ aws lambda publish-layer-version --layer-name l2-cloud-bc --zip-file fileb://l2-
 
 ```
 
-### Adicionar na role da lambda criada uma Policy para permitir a mudança de VPC da função lambda
+### Adicionar na role da lambda criada uma Policy para permitir a mudança de VPC da função lambda e também criar a role que permite a Lambda realizar ações na Blockchain
 
+* Lembrar de aumentar o timeout da Função Lambda em suas configurações
 * Após implantar a função deve-se alterar a VPC dela para a VPC que criamos na Camada em Nuvem (10.20.0.16/0)
 
 ```
@@ -444,6 +445,12 @@ aws lambda publish-layer-version --layer-name l2-cloud-bc --zip-file fileb://l2-
 ```
 
 # Referências
-[Usando a rede test_network] (https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)
+[Passo Preparar Blockchain no Amazon] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-get-started-tutorial.html)
+
+[Exemplo de aplicação JS para Blockchain] (https://github.com/hyperledger/fabric-samples/blob/release-2.2/asset-transfer-basic/application-javascript/app.js)
+
+[Exemplo de template do Connection Profile] (https://github.com/aws-samples/amb-hf-workshop-supplychain-app/blob/main/lib/lambda/connection-profile-template.json)
+
+[Usando a rede test_network (Caso não utilize a Amazon Managed Blockchain)] (https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)
 
 [Lambda Limits (Cinco Layers/Tamanho Lambda)] (https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)
