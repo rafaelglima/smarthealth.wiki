@@ -142,6 +142,7 @@ FSID_3=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`
 ### Implantando os servidores IPFS
 
 #### Preparando os Manifests
+* Adaptar os templates para 3 AZs (editar após o wget)
 ```
 # efs-storageclass.yaml manifest
 wget https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/manifest/efs-storageclass_template.yaml && \
