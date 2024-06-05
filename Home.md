@@ -22,8 +22,9 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 <img width="48" src="https://e7.pngegg.com/pngimages/223/956/png-clipart-logo-counter-strike-global-offensive-cloud9-north-america-league-of-legends-championship-series-symbol-symbol-miscellaneous-blue.png" alt="cloud9-logo"/>
 </p>
+
                                                                                                   
-## 2 - Cenário Baseline
+## 2 - Cenário Baseline 
 
 ### 2.1 - [Arquitetura Baseline] (arquitetura_baseline)
 
@@ -33,7 +34,8 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 
 ### 2.4 - [Camada em Nuvem] (camada_nuvem_baseline)
 
-## 3 - Etapas do Projeto
+
+## 3 - Cenário SHDM
 
 ### 3.1 - [Arquitetura do Estudo de Caso](arquietura_smarthealth)
 
