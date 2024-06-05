@@ -112,8 +112,8 @@ kubectl get pod -n kube-system -l "app.kubernetes.io/name=aws-efs-csi-driver,app
 
 #### Criando usuário do Cognito:
 ```
-USER_POOL_ID=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[?Name == `ipfs-user-pool`].Id' --output text) 
-aws cognito-idp admin-create-user --user-pool-id $USER_POOL_ID --username testuser --temporary-password testUser@123
+USER_POOL_ID=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[?Name == `ipfs-user-pool`].Id' --region us-east-1 --output text) && \ 
+aws cognito-idp admin-create-user --user-pool-id $USER_POOL_ID --username testuser --temporary-password testUser@123 --region us-east-1
 ```
 
 #### Substituir o CERTIFICATE_ARN do Certificado pelo valor gerado no Output do Stack do script do CloudFormation acima
