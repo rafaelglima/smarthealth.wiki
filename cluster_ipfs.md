@@ -183,13 +183,15 @@ sed -e s/AZ_3/$AZ_3/ \
 kubectl create -f efs-storageclass.yaml
 ```
 #### Criando o Configmap e Volumes Persistentes
-O arquivo ipfs-pvc foi adaptado para três volumes.
+O arquivo ipfs-pvc foi adaptado para três volumes (editar após o wget).
 Link: https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/manifest/ipfs-pvc.yaml
 ```
 wget https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/configmap/001-update-config.sh && \
 mkdir -p configmap/container-init.d/ && \
 mv 001-update-config.sh configmap/container-init.d/ && \
 kubectl create configmap ipfs-config-script --from-file=configmap/container-init.d/ && \
+wget https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/manifest/ipfs-pvc.yaml
+
 kubectl create -f ipfs-pvc.yaml && \
 kubectl create -f ipfs.yaml
 ```
@@ -201,6 +203,8 @@ tar xzf ipfs-cluster-service_v1.0.7_linux-amd64.tar.gz
 ```
 
 #### Gerando as configurações e atualizando os services.json
+* Alterar a pasta do usuários conforme o S.O. Linux
+
 ```
 # Generate config
 ./ipfs-cluster-service/ipfs-cluster-service init --consensus crdt && \
@@ -244,9 +248,11 @@ kubectl create configmap ipfs-cluster-config-peer-3 --from-file=config-peer-3/
 ```
 
 #### Criando o ipfs-cluster
-O arquivos ipfs-cluster-pvc foi adaptado para três peers
+O arquivo ipfs-cluster-pvc foi adaptado para três peers (editar após o wget)
 Link: https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/manifest/ipfs-cluster-pvc.yaml
 ```
+wget https://aws-blogs-artifacts-public.s3.amazonaws.com/artifacts/DBBLOG-3086/manifest/ipfs-cluster-pvc.yaml
+
 kubectl create -f ipfs-cluster-pvc.yaml && \
 kubectl create -f ipfs-cluster.yaml
 ```
