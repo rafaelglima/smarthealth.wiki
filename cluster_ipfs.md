@@ -278,6 +278,15 @@ curl -o aws.png https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1
 ```
 Observação:# Lembrar de atualizar o CNAME do ipfs-gateway no DNS para o endereço que está no kubectl get ingress (ipfsgate) para que a autenticação do cognito redirecione adequadamente. Ai pode acessar https://ipfs-gateway.fhircloud.com.br e ele redireciona pro Cognito Domain pra autenticar. E ai depois deve-se digitar o endereço completo do hash de um arquivo ipfs. https://ipfs-gateway.fhircloud.com.br/ipfs/CID
 
+### Comandos para Desprovisionar (kubectl delete [tipo] nome)
+kubectl get persistentvolumeclaims (pvc)
+kubectl get configmap
+kubectl get storageclass
+kubectl get filesystem
+kubectl get ingress
+kubectl get deployment
+kubectl get service (svc)
+
 # Referências
 [IPFS Cluster com Kubernetes](https://aws.amazon.com/blogs/database/part-2-ipfs-on-aws-deploy-a-production-ipfs-cluster-on-amazon-eks/)
 
