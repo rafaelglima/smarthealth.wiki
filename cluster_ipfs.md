@@ -118,25 +118,25 @@ aws cognito-idp admin-create-user --user-pool-id $USER_POOL_ID --username testus
 
 #### Substituir o CERTIFICATE_ARN do Certificado pelo valor gerado no Output do Stack do script do CloudFormation acima
 ```
-CERTIFICATE_ARN="arn:aws:acm:us-east-1:918950227115:certificate/1d98f4fc-663b-4dda-93dc-c56e442a7712" && \
+CERTIFICATE_ARN="arn:aws:acm:us-east-1:730335447253:certificate/bb300383-3d10-41a5-93e1-25cdd25716d0" && \
 COGNITO_DOMAIN=918950227115.auth.us-east-1.amazoncognito.com && \
 ACCOUNT_ID=$(aws sts get-caller-identity --query "Account" --output text) && \
 REGION=us-east-1 && \
 AZ_1=${REGION}a && \
 AZ_2=${REGION}b && \
 AZ_3=${REGION}c && \
-EIP_1=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP1 --query Addresses[0].PublicIp --output text) && \
-EIP_2=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP2 --query Addresses[0].PublicIp --output text) && \
-EIP_3=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP3 --query Addresses[0].PublicIp --output text) && \
-EIP_ALLOC_1=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP1 --query Addresses[0].AllocationId --output text) && \
-EIP_ALLOC_2=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP2 --query Addresses[0].AllocationId --output text) && \
-EIP_ALLOC_3=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP3 --query Addresses[0].AllocationId --output text) && \
+EIP_1=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP1 --query Addresses[0].PublicIp --output text) && \
+EIP_2=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP2 --query Addresses[0].PublicIp --output text) && \
+EIP_3=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP3 --query Addresses[0].PublicIp --output text) && \
+EIP_ALLOC_1=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP1 --query Addresses[0].AllocationId --output text) && \
+EIP_ALLOC_2=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP2 --query Addresses[0].AllocationId --output text) && \
+EIP_ALLOC_3=$(aws ec2 describe-addresses --region ${REGION} --filters Name=tag:Name,Values=IPFSEIP3 --query Addresses[0].AllocationId --output text) && \
 USER_POOL_ID=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[?Name == `ipfs-user-pool`].Id' --region ${REGION} --output text) && \
 USER_POOL_ARN=arn:aws:cognito-idp:$REGION:$ACCOUNT_ID:userpool/$USER_POOL_ID && \
 USER_POOL_CLIENT_ID=$(aws cognito-idp list-user-pool-clients --user-pool-id $USER_POOL_ID --query 'UserPoolClients[0].ClientId' --region ${REGION} --output text) && \
-FSID_1=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS1IPFS`]] | [0].FileSystemId' --output text) && \
-FSID_2=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS2IPFS`]] | [0].FileSystemId' --output text) && \
-FSID_3=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS3IPFS`]] | [0].FileSystemId' --output text)
+FSID_1=$(aws efs describe-file-systems --region ${REGION} --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS1IPFS`]] | [0].FileSystemId' --output text) && \
+FSID_2=$(aws efs describe-file-systems --region ${REGION} --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS2IPFS`]] | [0].FileSystemId' --output text) && \
+FSID_3=$(aws efs describe-file-systems --region ${REGION} --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS3IPFS`]] | [0].FileSystemId' --output text)
 ```
 
 ### Implantando os servidores IPFS
