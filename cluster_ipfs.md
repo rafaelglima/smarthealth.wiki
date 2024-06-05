@@ -131,9 +131,9 @@ EIP_3=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP3 --que
 EIP_ALLOC_1=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP1 --query Addresses[0].AllocationId --output text) && \
 EIP_ALLOC_2=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP2 --query Addresses[0].AllocationId --output text) && \
 EIP_ALLOC_3=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=IPFSEIP3 --query Addresses[0].AllocationId --output text) && \
-USER_POOL_ID=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[?Name == `ipfs-user-pool`].Id' --output text) && \
+USER_POOL_ID=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[?Name == `ipfs-user-pool`].Id' --region ${REGION} --output text) && \
 USER_POOL_ARN=arn:aws:cognito-idp:$REGION:$ACCOUNT_ID:userpool/$USER_POOL_ID && \
-USER_POOL_CLIENT_ID=$(aws cognito-idp list-user-pool-clients --user-pool-id $USER_POOL_ID --query 'UserPoolClients[0].ClientId' --output text) && \
+USER_POOL_CLIENT_ID=$(aws cognito-idp list-user-pool-clients --user-pool-id $USER_POOL_ID --query 'UserPoolClients[0].ClientId' --region ${REGION} --output text) && \
 FSID_1=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS1IPFS`]] | [0].FileSystemId' --output text) && \
 FSID_2=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS2IPFS`]] | [0].FileSystemId' --output text) && \
 FSID_3=$(aws efs describe-file-systems --query 'FileSystems[?Tags[?Key == `Name`&& Value == `EFS3IPFS`]] | [0].FileSystemId' --output text)
