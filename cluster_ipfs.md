@@ -121,7 +121,7 @@ aws cognito-idp admin-create-user --user-pool-id $USER_POOL_ID --username testus
 CERTIFICATE_ARN="arn:aws:acm:us-east-1:918950227115:certificate/1d98f4fc-663b-4dda-93dc-c56e442a7712" && \
 COGNITO_DOMAIN=918950227115.auth.us-east-1.amazoncognito.com && \
 ACCOUNT_ID=$(aws sts get-caller-identity --query "Account" --output text) && \
-REGION=$(aws configure get region) && \
+REGION=us-east-1 && \
 AZ_1=${REGION}a && \
 AZ_2=${REGION}b && \
 AZ_3=${REGION}c && \
