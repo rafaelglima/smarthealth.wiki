@@ -14,6 +14,11 @@
 * Deve-se verificar o endereço de conexão (DBEndpoint) em Outputs da Stack criada e deve-se conectar a partir do Bastion Host.
 * Pode-se copiar o arquivo da base de dados .sql para um bucket S3 e então realizar a importação.
 
+### Instalando cliente no Ubuntu
+```
+sudo apt install postgresql-client-16
+```
+
 ### Realizando a conexão
 ```
 psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir
