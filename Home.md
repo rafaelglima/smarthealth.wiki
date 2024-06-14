@@ -26,13 +26,13 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
                                                                                                   
 ## 2 - Cenário Baseline 
 
-### 2.1 - [Arquitetura Baseline] (arquitetura_baseline)
+### 2.1 - [Arquitetura Baseline](arquitetura_baseline)
 
-### 2.2 - [VPCs, Subnets e Bastion Host] (vpc_subnets_baseline)
+### 2.2 - [VPCs, Subnets e Bastion Host](vpc_subnets_baseline)
 
-### 2.3 - [Camada de Usuários] (camada_usuarios_baseline)
+### 2.3 - [Camada de Usuários](camada_usuarios_baseline)
 
-### 2.4 - [Camada em Nuvem] (camada_nuvem_baseline)
+### 2.4 - [Camada em Nuvem](camada_nuvem_baseline)
 
 
 ## 3 - Cenário SHDM
