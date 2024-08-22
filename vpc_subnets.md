@@ -82,7 +82,7 @@ sudo mv /tmp/eksctl /usr/local/bin
 
 ## Criando as rotas das Camadas em Névoa e em Nuvem
 
-1. (Arquivo: [hdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item6-rotas-sa-east-1.yaml))
+1. (Arquivo: [shdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item6-rotas-sa-east-1.yaml))
 2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
 
 # Referências
