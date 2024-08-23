@@ -26,6 +26,7 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 * Antes de criar a stack deve-se criar o par de chaves e definir o mesmo nome que no script do CloudFormation (ex.: shdmkey)
 * Altere a permissão do arquivo shdmkey.pem com o comando: chmod 400 shdmkey.pem
 * Deve-se criar um role do EC2 com permissão para gerir serviços do AWS e anexar à instância criada
+* Criar usuário via IAM com acesso a cli e crie sua Access Key.
 
 ### Preparando a instância
 
