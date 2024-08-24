@@ -11,7 +11,8 @@
 
 1. (Arquivo: [shdm-item9-cloud9-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item9-cloud9-sa-east-1.yaml))
 
-* Após criar o ambiente do Cloud9, deve-se criar um usuário para acesso ao cli pelo terminal
+* Após criar o ambiente do Cloud9, deve-se criar um usuário para acesso ao cli pelo terminal. 
+* Caso não queria utilizar o Cloud9 pode-se criar as funções lambdas pela máquina BastionHost.
 * Para isso acesse o IAM e crie a política de nome 'AWSFullAccess' com o seguinte json.
 * Esse código foi gerado com o AWS Policy Generator
 
@@ -59,7 +60,6 @@ source lambda-users-s3/bin/activate
 cd ..
 pip install pytest
 pip install chalice
-pip install confluent_kafka
 pip install httpx 
 pip install httpcore
 pip install urllib3==1.26.18
