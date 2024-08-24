@@ -34,7 +34,7 @@
 * Baixe o .csv se quiser
 * Opcionalmente: pode-se criar um usuário no AWS Identity Center (sucesso o SSO) com autenticação MFA para outras aplicações.
 * As credenciais foram efetivadas no ambiente Cloud9 mediante comando: aws configure
-* Após essa configuração foi desabilitado as credenciais padrões do Clou9 para que fique sempre do usuário que criamso
+* Após essa configuração foi desabilitado as credenciais padrões do Clou9 para que fique sempre do usuário que criamos
 
 
 ## Preparando o ambiente de desenvolvimento no Cloud9
