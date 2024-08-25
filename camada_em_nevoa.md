@@ -6,6 +6,8 @@
 
 * Foi criado o cluster Amazon MSK utilizando o arquivo via Cloud Formation.
 
+1. (Arquivo: [shdm-item11-msk-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item11-msk-sa-east-1.yaml))
+
 * Configurações conforme o link:
 [IoT com MSK] (https://aws.amazon.com/blogs/iot/how-to-integrate-aws-iot-core-with-amazon-msk/)
 
