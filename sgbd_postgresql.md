@@ -21,14 +21,14 @@ sudo apt install postgresql-client-16
 
 ### Realizando a conexão
 ```
-psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir
+psql -h hapifhir.cbm4qokq8wgm.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir
 ```
 
 ### Baixando o arquivo .sql e importando para o banco de dados no RDS
 
 ```
 aws s3 cp s3://arquivos-shdm/dbhapifhir.sql .
-psql -h hapifhir.czcgi6o2smyg.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir -f dbhapifhir.sql
+psql -h hapifhir.cbm4qokq8wgm.us-east-1.rds.amazonaws.com -p 5432 -d dbhapifhir -U hapifhir -f dbhapifhir.sql
 ```
 
 ### Alguns comandos possíveis ao conectar via psql:
