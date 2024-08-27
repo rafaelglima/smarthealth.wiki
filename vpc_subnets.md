@@ -53,7 +53,7 @@ echo deb [arch=amd64,arm64,ppc64el signed-by=/usr/share/keyrings/postgresql.gpg]
 
 sudo apt update
 
-sudo apt install postgresql-client-15
+sudo apt install postgresql-client-16
 
 ```
 
