@@ -14,7 +14,7 @@
 ## Criar o tópico no cluster msk antes de enviar para a função lambda
 [Criando topico] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
 
-Importante definir a quantidade de partições.
+Importante definir a quantidade de partições e o caminho do da variável de ambiente.
 
 ```
 aws kafka get-bootstrap-brokers --region sa-east-1 --cluster-arn arn:aws:kafka:sa-east-1:904233115303:cluster/shdm-item11-msk-sa-east-1/1bcf05aa-cb7c-4b77-be53-7a59819ad04f-4
