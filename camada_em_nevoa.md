@@ -21,9 +21,7 @@ aws kafka get-bootstrap-brokers --region sa-east-1 --cluster-arn arn:aws:kafka:s
 
 export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/kafka_2.13-3.5.1/bin/users_jaas.conf
 
-./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 10 --topic topic-shdm --command-config client_sasl.properties
-
-./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 1 --topic topic-shdm
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 10 --topic topic-shdm --command-config client_sasl.properties
 
 ./kafka-console-producer.sh --broker-list b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --producer.config client_sasl.properties
 
