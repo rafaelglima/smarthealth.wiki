@@ -17,12 +17,20 @@
 Importante definir a quantidade de partições.
 
 ```
+aws kafka get-bootstrap-brokers --region sa-east-1 --cluster-arn arn:aws:kafka:sa-east-1:904233115303:cluster/shdm-item11-msk-sa-east-1/1bcf05aa-cb7c-4b77-be53-7a59819ad04f-4
+
 export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/kafka_2.13-3.5.1/bin/users_jaas.conf
 
-./kafka-topics.sh --create --bootstrap-server b-3.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 3 --partitions 10 --topic topic-shdm
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 10 --topic topic-shdm --command-config client_sasl.properties
 
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 1 --topic topic-shdm
 
-./kafka-console-consumer.sh --bootstrap-server b-3.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.bxndt6.c4.kafka.sa-east-1.amazonaws.com:9096 --consumer.config client_sasl.properties --topic topic-shdm
+./kafka-console-producer.sh --broker-list b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --producer.config client_sasl.properties
+
+./kafka-console-consumer.sh --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --from-beginning --consumer.config client_sasl.properties
+
+# se precisar deletar o tópico
+./kafka-topics.sh --delete --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --command-config client_sasl.properties
 
 ```
 
