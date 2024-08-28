@@ -1,5 +1,11 @@
 # Criando a Blockchain
 
+## Criar Private Blockchain (HyperLedger) via Console Web
+## Criar VM BCHost1 
+## Seguir link para instalação client BC:
+- https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
+------------------------------
+
 ## Criar uma VM no EC2 através do Cloudformation:
 ```
 Description: Instancia EC2 para BC Hyperledger Fabric
