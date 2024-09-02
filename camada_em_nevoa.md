@@ -13,6 +13,7 @@
 
 ## Criar o tópico no cluster msk antes de enviar para a função lambda
 [Autenticação SASL] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
+
 [Criando topico] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
 
 Importante definir a quantidade de partições e o caminho do da variável de ambiente.
