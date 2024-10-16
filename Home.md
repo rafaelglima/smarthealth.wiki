@@ -1,9 +1,9 @@
 <h1 align="center">Smart Health - SHDM</h1>
-<p align="center"><i>Repositório da arquitetura dos estudos de caso utilizada na tese de doutorado! </i></p>
+<p align="center"><i>Repositório da Arquitetura SHDM (Smart Health Data Management) utilizando Amazon Web Services (AWS)</i></p>
 
 # Sobre este projeto
 
-Este é um repositório usado como base para mostrar o passo a passo de construção do ambiente de testes (estudo de caso) referente à arquitetura de saúde inteligente (Smarthealth).
+Este é um repositório com o passo a passo dos principais componentes para construção do ambiente de testes (estudo de caso) referente à arquitetura de saúde inteligente SHDM.
 
 ***
 
@@ -19,8 +19,6 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 ### Ferramentas
 <p display="inline-block">
   <img width="48" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png" alt="vscode-logo"/>
-
-<img width="48" src="https://e7.pngegg.com/pngimages/223/956/png-clipart-logo-counter-strike-global-offensive-cloud9-north-america-league-of-legends-championship-series-symbol-symbol-miscellaneous-blue.png" alt="cloud9-logo"/>
 </p>
 
                                                                                                   
