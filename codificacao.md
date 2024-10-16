@@ -127,7 +127,7 @@ def temperatura_corporal(event,context):
     password = "1fiPE9u0p2U9SSOjWZ9h"
     database = "lambdalogs"
 ```
-### Analise e conversão dos dados para JSON
+### Análisee conversão dos dados para JSON
 ```
 data = json.loads(json_string)
     value = [record['value'] for record in data if record['topic'] == 'topic-temperatura-corporal']
@@ -230,6 +230,179 @@ try:
                         connection.commit()
                         print("Dados inseridos no MySQL com sucesso!")
 ```
+
+## Lambda-Fog-Ipfs
+* Código da Lambda que verifica quando um arquivo entra em um bucket S3, faz o download e salva os dados relacionados
+
+### Configurações iniciais e download do arquivo
+```
+@app.on_s3_event(bucket=S3_BUCKET, events=['s3:ObjectCreated:*'])
+def s3_handler(event):
+    app.log.debug("Received event for bucket: %s, key: %s",
+                  event.bucket, event.key)
+    timestamp1=datetime.now()
+    try:
+        ipfs_client = ipfscluster.connect('/dns4/k8s-default-ipfsclus-3f56978d74-44210d145a938626.elb.us-east-1.amazonaws.com/tcp/9094')
+                           
+        #S3
+        s3 = boto3.client('s3')
+
+        host = "bancologs.c7kcq6eqamub.sa-east-1.rds.amazonaws.com"
+        user = "admin"
+        password = "1fiPE9u0p2U9SSOjWZ9h"
+        database = "lambdalogs"
+        
+        # Download do arquivo do S3
+        temp_file = "/tmp/" + event.key #f'/tmp/{event.key}'  # Caminho temporário para armazenar o arquivo
+        s3.download_file(event.bucket, event.key, temp_file)
+        timestamp2=datetime.now()
+        Tempo1=(timestamp2-timestamp1).total_seconds()
+```
+
+### Adiciona e pina ao ipfs, além de extrair dados sobre o arquivo
+```
+with open(temp_file, 'rb') as file:
+            ipfs_data = ipfs_client.add_files(file)
+
+        # O hash do arquivo adicionado ao IPFS
+        
+        ipfs_hash = ipfs_data['cid']
+        name = ipfs_data['name']
+        nome_arquivo, extensao = os.path.splitext(name)
+        
+        # Pinar o arquivo
+        ipfs_pin = ipfs_client.pins.add(ipfs_hash)
+```
+### Formatação para o FHIR
+```
+Media_Json={
+            "resourceType": "Media",
+            "status": "completed",
+            "type": {
+                "coding": [
+                    {
+                        "system": "http://terminology.hl7.org/CodeSystem/media-type",
+                        "code": "image",
+                        "display": "Image"
+                    }
+                ]
+            },
+            "subject": {
+                "reference": "Patient/1"
+            },
+            "createdDateTime": datahora,
+            "content": {
+                "contentType": "image/jpeg",
+                "url": ipfs_hash,
+                "title": nome_arquivo
+            },
+            "note": [
+                {
+                    "text": "Teste de imagem"
+                }
+            ]
+        }
+        
+        id_media=None
+        jsonfhir = json.dumps(Media_Json)
+```
+
+### Post Fhir
+```
+try:
+            conn = http.client.HTTPConnection('acdba15b2a6dd4ffc810773b2c1ee2e1-818048396.us-east-1.elb.amazonaws.com',8080) #('10.20.12.58', 31621)
+            conn.request('POST', '/fhir/Media', jsonfhir, headers)
+            response = conn.getresponse()
+            if response.status // 100 == 2:
+                response_data = response.read()
+                response_json = json.loads(response_data)
+                id_media = response_json.get('id')
+```
+### Formatação BlockChain
+```
+BC_json={
+                "fileid": id_media,
+                "hash":ipfs_hash,
+                "filename":nome_arquivo,
+                "filetype":extensao,
+                "timestamp":datahora
+                }
+```
+### Post BlockChain
+```
+                try:
+                    conn = http.client.HTTPSConnection('khnqmo67dzocjdbgjmdkimvdya0vvdth.lambda-url.us-east-1.on.aws')#endereco da lambda bc
+                    conn.request('POST', '/addfile', jsonBC, headers)
+                    response = conn.getresponse()
+```
+### Conexão e gravação no banco de dados
+```
+ try:
+                        
+                            connection = pymysql.connect(
+                                host=host,
+                                user=user,
+                                password=password,
+                                database=database
+                            )
+                            cursor = connection.cursor()
+
+                            
+                            insert_query = """
+                            INSERT INTO logscompletoimages (idobservation, nomedevice, tempo1, tempo2, tempo3, tempo4, tempo5) 
+                            VALUES (%s, %s, %s, %s, %s, %s, %s);
+                            """
+                            cursor.execute(insert_query, (id_media, 'images', Tempo1, Tempo2, Tempo3, Tempo4, Tempo5))
+                            
+                            
+                            connection.commit()
+                            print("Dados inseridos no MySQL com sucesso!")
+
+                        except pymysql.MySQLError as db_error:
+                            print(f"Erro ao inserir dados no MySQL: {db_error}")
+
+                        finally:
+                            if connection:
+                                cursor.close()
+                                connection.close()
+```
+
+## Lambda-Users-S3
+* Código da lambda responsável por receber um arquivo em um bucket s3 e enviar para o bucket final
+
+### Configuração dos buckets de origem e de destino
+```
+from chalice import Chalice
+
+app = Chalice(app_name='lambda-users-s3')
+app.debug = True
+
+#Bucket Origem
+S3_BUCKET_ORIG = "repo-users-dicom-sa-east-1-904233115303"
+#Bucket Destino
+S3_BUCKET_DEST = "repo-fog-dicom-sa-east-1-904233115303" #os.environ.get('APP_BUCKET_NAME', '')
+```
+### Função que recebe o arquivo e faz o upload em seguida
+```
+try:
+        #S3
+        s3_client = boto3.client('s3')
+    
+        # Download do arquivo do S3
+        temp_file = "/tmp/" + event.key  #Caminho temporário para armazenar o arquivo
+        s3_client.download_file(event.bucket, event.key, temp_file) #bucket, object_name, file_name
+        
+        # Upload do arquivo pro S3 da camada em nevoa
+        s3_client.upload_file(temp_file, S3_BUCKET_DEST, event.key)
+        
+        print(f'O arquivo foi enviado para o S3')
+
+    except Exception as e:
+        print(e)
+        print(f'Erro com o envio do arquivo')
+```
+
+
 
 ## IotPaciente (Python)
 
