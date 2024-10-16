@@ -24,7 +24,7 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 </p>
 
                                                                                                   
-## 2 - Cenário Baseline 
+<!-- ## 2 - Cenário Baseline 
 
 ### 2.1 - [Arquitetura Baseline](arquitetura_baseline)
 
@@ -33,31 +33,31 @@ Este é um repositório usado como base para mostrar o passo a passo de constru�
 ### 2.3 - [Camada de Usuários](camada_usuarios_baseline)
 
 ### 2.4 - [Camada em Nuvem](camada_nuvem_baseline)
+-->
 
+## 2 - Cenário SHDM
 
-## 3 - Cenário SHDM
+### 2.1 - [Arquitetura do Estudo de Caso](arquietura_smarthealth)
 
-### 3.1 - [Arquitetura do Estudo de Caso](arquietura_smarthealth)
+### 2.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
-### 3.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
+### 2.3 - [Camada de Usuários - Simulador IoT](simulador_iot)
 
-### 3.3 - [Camada de Usuários - Simulador IoT](simulador_iot)
+### 2.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
-### 3.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
+### 2.5 - [Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda](camada_em_nevoa)
 
-### 3.5 - [Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda](camada_em_nevoa)
+### 2.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
-### 3.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
+### 2.7 - [Camada em Nuvem - Cluster Hapi-Fhir (Amazon EKS)](cluster_hapifhir)
 
-### 3.7 - [Camada em Nuvem - Cluster Hapi-Fhir (Amazon EKS)](cluster_hapifhir)
+### 2.8 - [Camada em Nuvem - Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
 
-### 3.8 - [Camada em Nuvem - Cluster IPFS (Amazon EKS e Amazon EFS)](cluster_ipfs)
+### 2.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric, AWS Lambda e API Gateway](blockchain_hyperledger)
 
-### 3.9 - [Camada em Nuvem - Blockchain Hyperledger Fabric, AWS Lambda e API Gateway](blockchain_hyperledger)
+<!-- ### 3.10 - [Camada em Nuvem - SIS Web (Amazon EC2 + Auto Scaling + Load Balancer)](sis_web) -->
 
-### 3.10 - [Camada em Nuvem - SIS Web (Amazon EC2 + Auto Scaling + Load Balancer)](sis_web)
-
-### 3.11 - [Codificação](codificacao) 
+### 2.10 - [Codificação](codificacao) 
  * Lambda-Users-S3 (Linguagem: Python)
  * Lambda-Fog-IoT (Linguagem: Python)
  * Lambda-Fog-IPFS (Linguagem: Python)
