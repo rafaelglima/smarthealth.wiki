@@ -110,6 +110,127 @@ nvm ls
 nvm use 18.19.1
 serverless deploy
 ```
+## Lambda-Fog-Iot (Python)
+
+* Codigo presente nas lambdas Iot que processam mensagens MQTT, gravando as informações no HAPI FHIR e na BlockChain.
+
+### Recebimento do evento e configuração de banco de dados
+```
+@app.lambda_function(name='temperatura_corporal')
+def temperatura_corporal(event,context):
+    
+    timestamp1=datetime.now()
+    json_string = json.dumps(event)
+
+    host = "bancologs.c7kcq6eqamub.sa-east-1.rds.amazonaws.com"
+    user = "admin"
+    password = "1fiPE9u0p2U9SSOjWZ9h"
+    database = "lambdalogs"
+```
+### Analise e conversão dos dados para JSON
+```
+data = json.loads(json_string)
+    value = [record['value'] for record in data if record['topic'] == 'topic-temperatura-corporal']
+    
+    #convertendo string decodificada para json
+    valor = json.loads(base64.b64decode(value[0]).decode("utf-8"))
+    valordata = datetime.strptime(valor['datahora'], '%Y-%m-%dT%H:%M:%S')
+    Tempo1 = (timestamp1 - valordata).total_seconds()
+```
+### Criação do Json no formato FHIR
+```
+observation_json = {
+    'resourceType': 'Observation',
+    'status': 'final',
+    'meta': {
+        'source': 'e2GnP9EXQJ#QJVvZPm1IHZlXkQq'
+    },
+    'code': {
+        'coding': [{
+            'system': 'http://loinc.org/',
+            'code': '2222-2',
+            'display': valor['_id_'],
+        }]
+    },
+    'subject': {
+        'reference': f'Patient/{valor["paciente_id"]}'
+    },
+    'valueQuantity': {
+        'value': valor['valor'],
+        'unit': valor['unidade']
+    },
+    'device': {
+        'id': valor['dispositivo_id'],
+    },
+    'effectiveDateTime': valor['datahora']
+    }
+
+    timestamp2 = datetime.now()
+    Tempo2 = (timestamp2 - timestamp1).total_seconds()
+    jsonfhir = json.dumps(observation_json)
+```
+### POST das informações formatadas no FHIR
+```
+ try:
+        conn = http.client.HTTPConnection('acdba15b2a6dd4ffc810773b2c1ee2e1-818048396.us-east-1.elb.amazonaws.com',8080)
+        conn.request('POST', '/fhir/Observation', jsonfhir, headers)
+        response = conn.getresponse()
+    
+        if response.status // 100 == 2:
+            timestamp4 = datetime.now()
+            Tempo3 = (timestamp4 - timestamp3).total_seconds()
+            response_data = response.read()
+            response_json = json.loads(response_data)
+            id_observation = response_json.get('id')
+```
+
+### Formatação para formato da BlockChain
+```
+BC_json={
+            "id": id_observation,
+            "deviceId": valor['dispositivo_id'],
+            "patientId": valor['paciente_id'],
+            "unit": valor['unidade'],
+            "value1": valor['valor'],
+            "value2": 0,
+            "value3": 0,
+            "timestamp": valor['datahora']
+            }
+                        
+            jsonBC = json.dumps(BC_json)
+```
+
+### Post na BlockChain
+```
+try:
+                conn = http.client.HTTPSConnection('khnqmo67dzocjdbgjmdkimvdya0vvdth.lambda-url.us-east-1.on.aws')
+                conn.request('POST', '/addmeasurement', jsonBC, headers)
+                response = conn.getresponse()
+```
+### Conexão e gravação no banco de dados
+```
+try:
+                        
+                        connection = pymysql.connect(
+                            host=host,
+                            user=user,
+                            password=password,
+                            database=database
+                        )
+                        cursor = connection.cursor()
+
+                        
+                        insert_query = """
+                        INSERT INTO logscompletoiot (idobservation, nomedevice, tempo1, tempo2, tempo3, tempo4, tempo5, idpaciente, valor1) 
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
+                        """
+                        cursor.execute(insert_query, (id_observation, 'temperatura_corporal', Tempo1, Tempo2, Tempo3, Tempo4, 0, valor['paciente_id'], valor['valor']))
+                        
+                        
+                        connection.commit()
+                        print("Dados inseridos no MySQL com sucesso!")
+```
+
 ## IotPaciente (Python)
 
 * Script responsável pela simulação de envio de dados IoT, além do recebimento e armazenamento posterior dos dados gerados pela simulação.
