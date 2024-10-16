@@ -231,7 +231,7 @@ try:
                         print("Dados inseridos no MySQL com sucesso!")
 ```
 
-## Lambda-Fog-Ipfs
+## Lambda-Fog-Ipfs (Python)
 * Código da Lambda que verifica quando um arquivo entra em um bucket S3, faz o download e salva os dados relacionados
 
 ### Configurações iniciais e download do arquivo
@@ -367,7 +367,7 @@ BC_json={
                                 connection.close()
 ```
 
-## Lambda-Users-S3
+## Lambda-Users-S3 (Python)
 * Código da lambda responsável por receber um arquivo em um bucket s3 e enviar para o bucket final
 
 ### Configuração dos buckets de origem e de destino
@@ -401,8 +401,205 @@ try:
         print(e)
         print(f'Erro com o envio do arquivo')
 ```
+## Lambda-Cloud-Bc (JavaScript)
+* Código responsável pelas funções que são usadas pelas lambdas para se conectarem a blockchain
+
+### Configuração inicial
+```
+'use strict';
+
+const express = require('express');
+const bodyParser = require('body-parser');
+const serverless = require("serverless-http")
+
+const app = express();
+app.use(bodyParser.json());
+
+// Setting for Hyperledger Fabric
+
+const { Wallet, Wallets, Gateway, GatewayOptions } = require('fabric-network');
+const FabricCAServices = require('fabric-ca-client');
+const fs = require('fs');
+const path = require('path');
+const ccpPath = path.resolve(__dirname, '.',  'connection-org1.json');
+
+const { buildCAClient, registerAndEnrollUser, enrollAdmin } = require('./CAUtil.js');
+const { buildCCPOrg1, buildWallet } = require('./AppUtil.js');
 
 
+// Variaveis
+const channelName = 'mychannel';
+const chaincodeName = 'mycc';
+const mspOrg1 = 'm-YUMWZW4DJNGV5K2MJ6PPUUNB7Y'; //memberid
+const org1UserId = 'appUser';
+
+```
+### Função GET 'queryallmeasurements'
+```
+app.get('/queryallmeasurements', async function (req, res) {
+    try {
+        let ccp = JSON.parse(fs.readFileSync(ccpPath, 'utf8'));
+        // Create a new file system based wallet for managing identities.
+        const walletPath = path.join(process.cwd(), 'wallet');
+    	const wallet = await buildWallet(Wallets, walletPath);    
+        
+        //build ca client
+        const caClient = buildCAClient(FabricCAServices, ccp, 'ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com');
+        
+        //apos ter as identidades na pasta da wallet
+        const identity = await wallet.get('appUser');
+
+        // Criação e conexão do gateway
+        const gateway = new Gateway();
+        await gateway.connect(ccp, { wallet, identity: 'appUser', discovery: { enabled: false, asLocalhost: true } });
+
+        // Acesso ao canal (network)
+        const network = await gateway.getNetwork('mychannel');
+
+        // Acesso ao contrato (smart contract)
+        const contract = network.getContract('mycc');
+
+        // Avaliação da transação especificada
+        const result = await contract.evaluateTransaction('queryAllSensorMeasurements');
+        console.log(`Transaction has been evaluated, result is: ${result.toString()}`);
+
+        // Envio do resultado da transação como resposta
+        res.send(`Resultado: ${result.toString()}`);
+
+        // Desconexão do gateway
+        await gateway.disconnect();
+
+    } catch (error) {
+        console.error(`Failed to evaluate transaction: ${error}`);
+        res.status(500).json({ error: error.toString() });
+    }
+});
+```
+
+### Função GET 'queryallfiles'
+```
+app.get('/queryallfiles', async function (req, res) {
+       try {
+        let ccp = JSON.parse(fs.readFileSync(ccpPath, 'utf8'));
+        // Create a new file system based wallet for managing identities.
+        const walletPath = path.join(process.cwd(), 'wallet');
+    	const wallet = await buildWallet(Wallets, walletPath);    
+        
+        //build ca client
+        const caClient = buildCAClient(FabricCAServices, ccp, 'ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com');
+        
+        //apos ter as identidades na pasta da wallet
+        const identity = await wallet.get('appUser');
+
+        // Criação e conexão do gateway
+        const gateway = new Gateway();
+        await gateway.connect(ccp, { wallet, identity: 'appUser', discovery: { enabled: false, asLocalhost: true } });
+
+        // Acesso ao canal (network)
+        const network = await gateway.getNetwork('mychannel');
+
+        // Obter o contrato da rede
+        const contract = network.getContract('mycc');
+
+        // Avaliar a transação especificada
+        const result = await contract.evaluateTransaction('queryAllFiles');
+        console.log(`Transação foi avaliada, o resultado é: ${result.toString()}`);
+        res.status(200).json({ response: result.toString() });
+
+        // Desconectar do gateway
+        await gateway.disconnect();
+
+    } catch (error) {
+        console.error(`Falha ao avaliar a transação: ${error}`);
+        res.status(500).json({ error: error.message });
+    }
+});
+```
+### Função POST 'addmeasurement'
+```
+app.post('/addmeasurement/', async function (req, res) {
+    try {
+        let ccp = JSON.parse(fs.readFileSync(ccpPath, 'utf8'));
+        // Create a new file system based wallet for managing identities.
+        const walletPath = path.join(process.cwd(), 'wallet');
+    	const wallet = await buildWallet(Wallets, walletPath);    
+        
+        //build ca client
+        const caClient = buildCAClient(FabricCAServices, ccp, 'ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com');
+        
+        //apos ter as identidades na pasta da wallet
+        const identity = await wallet.get('appUser');
+
+        // Criação e conexão do gateway
+        const gateway = new Gateway();
+        await gateway.connect(ccp, { wallet, identity: 'appUser', discovery: { enabled: false, asLocalhost: true } });
+
+        // Acesso ao canal (network)
+        const network = await gateway.getNetwork('mychannel');
+
+        // Get the contract from the network.
+        const contract = network.getContract('mycc');
+
+        // Submit the specified transaction.
+        // createCar transaction - requires 5 argument, ex: ('createCar', 'CAR12', 'Honda', 'Accord', 'Black', 'Tom')
+        // changeCarOwner transaction - requires 2 args , ex: ('changeCarOwner', 'CAR10', 'Dave')
+        //await contract.submitTransaction('createSensorMeasurement', req.body.measurementid, req.body.deviceid, req.body.patientid, req.body.unit, req.body.value1, req.body.value2, req.body.timestamp);
+        await contract.submitTransaction('createSensorMeasurement', req.body.id, req.body.deviceId, req.body.patientId, req.body.unit, req.body.value1, req.body.value2, req.body.value3, req.body.timestamp);
+        //req.body.deviceType,
+        console.log('Transaction has been submitted');
+        res.send('Transaction has been submitted');
+
+        // Disconnect from the gateway.
+        await gateway.disconnect();
+
+    } catch (error) {
+        console.error(`Failed to submit transaction: ${error}`);
+        process.exit(1);
+    }
+})
+```
+
+### Função POST 'addfile'
+```
+app.post('/addfile/', async function (req, res) {
+    try {
+        let ccp = JSON.parse(fs.readFileSync(ccpPath, 'utf8'));
+        // Create a new file system based wallet for managing identities.
+        const walletPath = path.join(process.cwd(), 'wallet');
+    	const wallet = await buildWallet(Wallets, walletPath);    
+        
+        //build ca client
+        const caClient = buildCAClient(FabricCAServices, ccp, 'ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com');
+        
+        //apos ter as identidades na pasta da wallet
+        const identity = await wallet.get('appUser');
+
+        // Criação e conexão do gateway
+        const gateway = new Gateway();
+        await gateway.connect(ccp, { wallet, identity: 'appUser', discovery: { enabled: false, asLocalhost: true } });
+
+        // Acesso ao canal (network)
+        const network = await gateway.getNetwork('mychannel');
+
+        // Get the contract from the network.
+        const contract = network.getContract('mycc');
+
+        // Submit the specified transaction.
+        // createCar transaction - requires 5 argument, ex: ('createCar', 'CAR12', 'Honda', 'Accord', 'Black', 'Tom')
+        // changeCarOwner transaction - requires 2 args , ex: ('changeCarOwner', 'CAR10', 'Dave')
+        await contract.submitTransaction('createFile', req.body.fileid, req.body.hash, req.body.filename, req.body.filetype, req.body.timestamp);
+        console.log('Transaction has been submitted');
+        res.send('Transaction has been submitted');
+
+        // Disconnect from the gateway.
+        await gateway.disconnect();
+
+    } catch (error) {
+        console.error(`Failed to submit transaction: ${error}`);
+        process.exit(1);
+    }
+})
+```
 
 ## IotPaciente (Python)
 
