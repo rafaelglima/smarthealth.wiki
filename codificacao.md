@@ -112,9 +112,9 @@ serverless deploy
 ```
 ## IotPaciente (Python)
 
-* Script responsvel pela simulação de envio de dados iot além do recebecimento e armazenamento posterior dos dados gerados pela simulação
+* Script responsável pela simulação de envio de dados IoT, além do recebimento e armazenamento posterior dos dados gerados pela simulação.
 
-### Import de dependencias
+### Import de dependências
 
 ```
 import os
@@ -267,7 +267,7 @@ df = pd.DataFrame(all_data)
 
 ## ImagesUpload (Python)
 
-* Script que envia imagens para o bucket S3 e depois recupera os dados gerados
+* Script responsável por enviar imagens para um bucket S3 e, em seguida, recuperar os logs gerados pelo processo.
 
 ### Dependencias e configurações de banco de dados
 ```
