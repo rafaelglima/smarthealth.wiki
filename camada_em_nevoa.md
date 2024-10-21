@@ -86,7 +86,7 @@ aws kafka get-bootstrap-brokers --region sa-east-1 --cluster-arn arn:aws:kafka:s
 
 ./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --list
 
-# Verificar Quantidade de Mensagem no Tópico Kafka
+# Verificar Quantidade de Mensagens no Tópico Kafka
 
 export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/msk/kafka_2.13-3.5.1/bin/users_jaas.conf
 
