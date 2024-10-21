@@ -3,7 +3,7 @@
 
 # Sobre este projeto
 
-Este é um repositório com o passo a passo dos principais componentes para construção do ambiente de testes (estudo de caso) referente à arquitetura de saúde inteligente SHDM.
+Este é o repositório com o passo a passo dos principais de implementação e experimentação referente à arquitetura de saúde inteligente SHDM.
 
 ***
 
