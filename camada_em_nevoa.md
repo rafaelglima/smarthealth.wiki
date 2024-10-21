@@ -1,4 +1,4 @@
-# Camada em Névoa - Ingestão de Dados, AWS MSK (Apache Kafka) e AWS Lambda
+# Camada em Névoa - Ingestão de Dados, Apache Kafka (Amazon MSK) e AWS Lambda
 
 ## Configurando o Amazon MSK (Cluster Apache Kafka)
 
