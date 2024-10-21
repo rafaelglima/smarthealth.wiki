@@ -6,7 +6,7 @@
 
 1. (Arquivo: [shdm-item16-ec2-bc](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item16-ec2-bc.yaml)) 
 
-## Instalar os recursos na VM: Go, Nodejs, Npm e Docker (permissão)
+## Instalar os recursos na VM: Go, Nodejs, Npm e Docker
 ```
 wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
 sudo tar -xvf go1.21.6.linux-amd64.tar.gz 
