@@ -16,23 +16,86 @@
 
 [Criando topico] (https://docs.aws.amazon.com/pt_br/msk/latest/developerguide/msk-password.html)
 
-Importante definir a quantidade de partições e o caminho do da variável de ambiente.
-
 ```
+sudo apt-get install openjdk-11-jdk
+wget https://archive.apache.org/dist/kafka/3.5.1/kafka_2.13-3.5.1.tgz
+tar -xzf kafka_2.13-3.5.1.tgz
+cd kafka_2.13-3.5.1/libs
+wget https://github.com/aws/aws-msk-iam-auth/releases/download/v1.1.1/aws-msk-iam-auth-1.1.1-all.jar
+cd ../bin/
+touch client_sasl.properties
+vi client_sasl.properties
+
+[Adicione as linhas abaixo no arquivo]
+security.protocol=SASL_SSL
+sasl.mechanism=AWS_MSK_IAM
+sasl.jaas.config=software.amazon.msk.auth.iam.IAMLoginModule required;
+sasl.client.callback.handler.class=software.amazon.msk.auth.iam.IAMClientCallbackHandler
+
+# Coletar Informações dos Brokers
+
 aws kafka get-bootstrap-brokers --region sa-east-1 --cluster-arn arn:aws:kafka:sa-east-1:904233115303:cluster/shdm-item11-msk-sa-east-1/1bcf05aa-cb7c-4b77-be53-7a59819ad04f-4
 
-export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/kafka_2.13-3.5.1/bin/users_jaas.conf
+# Criar Tópicos Kafka
 
-./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --replication-factor 2 --partitions 10 --topic topic-shdm --command-config client_sasl.properties
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-oximetria-pulso
 
-./kafka-console-producer.sh --broker-list b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --producer.config client_sasl.properties
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-quedas
 
-./kafka-console-consumer.sh --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096,b-2.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --from-beginning --consumer.config client_sasl.properties
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-pressao-arterial
 
-# se precisar deletar o tópico
-./kafka-topics.sh --delete --bootstrap-server b-1.shdmitem11msksaeast1.2ydzl5.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-shdm --command-config client_sasl.properties
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-glicemia
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-temperatura-ambiente
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-frequencia-cardiaca
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-frequencia-respiratoria
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-umidade-relativa
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-temperatura-corporal
+
+./kafka-topics.sh --create --bootstrap-server b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --replication-factor 2 --partitions 30 --topic topic-geolocalizacao
+
+# Apagar Tópicos
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-oximetria-pulso
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-quedas
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-pressao-arterial
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-glicemia
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-temperatura-ambiente
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-frequencia-cardiaca
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-frequencia-respiratoria
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-umidade-relativa
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-temperatura-corporal
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --delete --topic topic-geolocalizacao
+
+# Descrever e Listar Tópicos
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --describe --topic topic-frequencia-cardiaca
+
+./kafka-topics.sh --bootstrap-server b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --command-config client_sasl.properties --list
+
+# Verificar Quantidade de Mensagem no Tópico Kafka
+
+export KAFKA_OPTS=-Djava.security.auth.login.config=/home/ubuntu/msk/kafka_2.13-3.5.1/bin/users_jaas.conf
+
+./kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list b-2.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096,b-1.shdmitem11msksaeast1.na7egv.c4.kafka.sa-east-1.amazonaws.com:9096 --topic topic-frequencia-cardiaca --time -1 --command-config client_sasl.properties
 
 ```
+
+Observação: Importante definir a quantidade de partições  e o caminho do da variável de ambiente.
+
 
 ## Criar a rule para rotear mensagens do IoT Core pro MSK.
 
