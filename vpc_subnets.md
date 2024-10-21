@@ -4,7 +4,7 @@
 
 ### Código CloudFormation para a VPC da Camada em Névoa (Fog Layer) 
 
-1. (Arquivo: [shdm-item1-vpc-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item1-vpc-sa-east-1.yaml))
+1. (Arquivo: [shdm-item1-vpc-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item1-vpc-sa-east-1.yaml))
 
 Deve-se criar a Stack na região de São Paulo (sa-east-1)
 
@@ -21,7 +21,7 @@ Deve-se criar a Stack na região da Virgínia (us-east-1)
 
 ## Criando a instância EC2 do Bastion Host via CloudFormation 
 
-1. (Arquivo: [shdm-item4-ec2-bastionhost.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item4-ec2-bastionhost.yaml))
+1. (Arquivo: [shdm-item4-ec2-bastionhost.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item2-vpc-us-east-1.yaml))
 
 * Antes de criar a stack deve-se criar o par de chaves e definir o mesmo nome que no script do CloudFormation (ex.: shdmkey)
 * Altere a permissão do arquivo shdmkey.pem com o comando: chmod 400 shdmkey.pem
@@ -75,16 +75,16 @@ sudo mv /tmp/eksctl /usr/local/bin
 
 ## Criando o enlace de comunicação utilizando VPC Peering
 
-1. (Arquivo: [shdm-item5-vpc-peering.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item5-vpc-peering.yaml))
+1. (Arquivo: [shdm-item5-vpc-peering.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item5-vpc-peering.yaml))
 
-* Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Nuvem (VPC de destino) e altere no script CloudFormation (shdm-item4-vpc-peering)
+* Estando na região de São Paulo (sa-east-1) identifique o VPC Id da Camada em Nuvem (VPC de destino) e altere no script CloudFormation (shdm-item5-vpc-peering)
 * Criar a stack que adiciona o VPC Peering entre a Camada em Névoa e Camada em Nuvem
 * Crie posteriormente as rotas (ida e volta) entre as subredes da Camada em Névoa e Camada em Nuvem
 
 ## Criando as rotas das Camadas em Névoa e em Nuvem
 
-1. (Arquivo: [shdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item6-rotas-sa-east-1.yaml))
-2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item7-rotas-us-east-1.yaml))
+1. (Arquivo: [shdm-item6-rotas-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item6-rotas-sa-east-1.yaml))
+2. (Arquivo: [shdm-item7-rotas-us-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item7-rotas-us-east-1.yaml))
 
 # Referências
 [Instalar AWS Cli] (https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
