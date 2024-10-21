@@ -40,7 +40,7 @@ Este é o repositório com o passo a passo dos principais de implementação e e
 
 ### 2.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
-### 2.3 - [Camada de Usuários - Simuladores IoT e Imagens](simulador_iot_img)
+### 2.3 - [Camada de Usuários - Scripts: Simulador IoT e Envio de Imagens](simulador_iot_img)
 
 ### 2.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
