@@ -40,11 +40,11 @@ Este é o repositório com o passo a passo dos principais de implementação e e
 
 ### 2.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
-### 2.3 - [Camada de Usuários - Simulador IoT](simulador_iot)
+### 2.3 - [Camada de Usuários - Simulador IoT e Simulador para Ingestão de Imagens](simulador_iot_img)
 
 ### 2.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
-### 2.5 - [Camada em Névoa - Ingestão de Dados, Apache Kafka (Amazon MSK) e AWS Lambda](camada_em_nevoa)
+### 2.5 - [Camada em Névoa - Apache Kafka (Amazon MSK) e AWS Lambda](camada_em_nevoa)
 
 ### 2.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
