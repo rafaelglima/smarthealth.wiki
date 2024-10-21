@@ -16,10 +16,11 @@ Este é um repositório com o passo a passo dos principais componentes para cons
   <img width="48" src="https://go.dev/blog/go-brand/Go-Logo/PNG/Go-Logo_Aqua.png" alt="go-logo"/>
 </p>
 
-### Ferramentas
+<!-- ### Ferramentas
 <p display="inline-block">
   <img width="48" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png" alt="vscode-logo"/>
 </p>
+->>
 
                                                                                                   
 <!-- ## 2 - Cenário Baseline 
