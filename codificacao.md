@@ -1,55 +1,29 @@
-# Codificação
+# Codificação - Funções Lambda e Chaincode
 
-## Lambda-Sensors (Python)
+## Função Lambda - Camada de Usuários - Ingestão de Imagens (Python)
 
-### Criando o ambiente virtual
-```
-sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt install python3.8
-sudo apt install python3.8-distutils
+* Código da AWS Lambda responsável por receber imagens e salvar no Datalake
+1. ([lambda-users-s3](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-users-s3)) 
 
-mkdir lambda-sensors
-cd lambda-sensors
-mkdir venv
-cd venv
-virtualenv -p python3.8 lambda-sensors
-source lambda-sensors/bin/activate
-cd ..
-cd lambda-sensors
-pip install chalice
-chalice new-project 
-[escolher Function Lambda Only]
-```
-### Código da Lambda
-```
-```
+## Função Lambda - Camada de Usuários - IPFS (Python)
 
-### Criando a Layer
-```
-mkdir python
-python -m pip install httpx -t python/ && \
-python -m pip install httpcore -t python/ && \
-python -m pip install urllib3==1.26.18 -t python/ && \
-python -m pip install boto3 -t python/ 
+* Código AWS Lambda para salvar imagens no sistema IPFS
+1. ([lambda-fog-ipfs](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-fog-ipfs)) 
 
-zip -r layer_lambda-sensors.zip python
+## Função Lambda - Camada em Névoa - IoT (Python)
 
-aws lambda publish-layer-version --layer-name layer_lambda-sensors --zip-file fileb://layer_lambda-sensors.zip --compatible-runtimes python3.8 --region sa-east-1
+* Código das funções lambda IoT de cada tipo de sensor que processam mensagens MQTT gravando as informações no HAPI FHIR e na BlockChain.
+1. ([lambda-fog-iot](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-fog-iot)) 
 
-```
-### Deploy lambda usando o Chalice:
-1.  Alterar o arquivo da pasta do projeto chalice .chalice/config.json para definir previamente as subnets e layer.
+## Função Lambda - Camada em Nuvem - API Blockchain (Node.js)
+
+* Código responsável pelas funções que são usadas pelas lambdas para se conectarem a blockchain
+1. ([lambda-cloud-bc](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-cloud-bc)) 
 
 
-## Lambda-IPFS (Python)
-
-```
 
 
-```
-
-## API-BC (Node.js)
-
+<!--
 ### Preparar o host da API:
 * Os passos abaixo podem ser seguidos conforme a referência [[1]](https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc):
 1.  Executar o script "registerUser.js" do fabcar para criar o appUser.id para a API;
@@ -110,6 +84,9 @@ nvm ls
 nvm use 18.19.1
 serverless deploy
 ```
+-->
+
+<!--
 ## Lambda-Fog-Iot (Python)
 
 * Codigo presente nas lambdas Iot que processam mensagens MQTT, gravando as informações no HAPI FHIR e na BlockChain.
@@ -231,6 +208,9 @@ try:
                         print("Dados inseridos no MySQL com sucesso!")
 ```
 
+-->
+
+<!--
 ## Lambda-Fog-Ipfs (Python)
 * Código da Lambda que verifica quando um arquivo entra em um bucket S3, faz o download e salva os dados relacionados
 
@@ -366,7 +346,9 @@ BC_json={
                                 cursor.close()
                                 connection.close()
 ```
+-->
 
+<!--
 ## Lambda-Users-S3 (Python)
 * Código da lambda responsável por receber um arquivo em um bucket s3 e enviar para o bucket final
 
@@ -401,6 +383,10 @@ try:
         print(e)
         print(f'Erro com o envio do arquivo')
 ```
+
+-->
+
+<!--
 ## Lambda-Cloud-Bc (JavaScript)
 * Código responsável pelas funções que são usadas pelas lambdas para se conectarem a blockchain
 
@@ -600,7 +586,9 @@ app.post('/addfile/', async function (req, res) {
     }
 })
 ```
+-->
 
+<!--
 ## IotPaciente (Python)
 
 * Script responsável pela simulação de envio de dados IoT, além do recebimento e armazenamento posterior dos dados gerados pela simulação.
@@ -874,9 +862,9 @@ def empty_s3_bucket(bucket_name):
         connection.close()
 
 ```
-
+-->
 
 # Referências
 [Implementation API Server for Hyperledger Fabric] (https://kctheservant.medium.com/rework-an-implementation-of-api-server-for-hyperledger-fabric-network-fabric-v2-2-a747884ce3dc)
 
-[Uso da bilbioteca serverless nodejs para lambda] (https://www.youtube.com/watch?v=jiP45rEOEbA)
+[Uso da bilbioteca serverless nodejs para AWS Lambda] (https://www.youtube.com/watch?v=jiP45rEOEbA)
