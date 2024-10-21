@@ -1,17 +1,6 @@
 # Criando a Blockchain
 
-### Criar Private Blockchain (HyperLedger) via Console Web
-### Criar VM BCHost1 
-### Seguir link para instalação client BC:
-- https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
-- Enroll Member Admin 
--- Quando registrar o usuário admin utilizar o comando sem variáveis
-```
-fabric-ca-client enroll \
--u 'https://admin:senha@ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com:30002' \
---tls.certfiles /home/ec2-user/managedblockchain-tls-chain.pem -M /home/ec2-user/admin-msp
-```
-------------------------------
+## Criar uma Private Blockchain (HyperLedger Fabric) via Console Web
 
 ## Criar uma VM no EC2 através do Cloudformation:
 
@@ -37,6 +26,17 @@ sudo reboot
 curl -sSL https://bit.ly/2ysbOFE | sudo bash -s -- 2.4.9 1.5.5
 sudo chown -R ubuntu.ubuntu fabric-samples
 ```
+
+### Seguir link para instalação client BC:
+- https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
+- Enroll Member Admin 
+-- Quando registrar o usuário admin utilizar o comando sem variáveis
+```
+fabric-ca-client enroll \
+-u 'https://admin:senha@ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com:30002' \
+--tls.certfiles /home/ec2-user/managedblockchain-tls-chain.pem -M /home/ec2-user/admin-msp
+```
+------------------------------
 
 ## Criar o chaincode smarthealth na pasta:
 ```
@@ -172,7 +172,7 @@ aws lambda publish-layer-version --layer-name l2-cloud-bc --zip-file fileb://l2-
 ```
 
 # Referências
-[Passo Preparar Blockchain no Amazon] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-get-started-tutorial.html)
+[Passo a Passo Blockchain no Amazon] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-get-started-tutorial.html)
 
 [Role IAM para Cliente Hyperledger] (https://docs.aws.amazon.com/ja_jp/managed-blockchain/latest/hyperledger-fabric-dev/security_iam_hyperledger_ec2_client.html)
 
