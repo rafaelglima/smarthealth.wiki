@@ -21,13 +21,15 @@ sudo usermod -aG docker $USER
 sudo reboot
 ```
 
+<!--
 ## Instalando o fabric (ex.: versão 2.4.9):
 ```
 curl -sSL https://bit.ly/2ysbOFE | sudo bash -s -- 2.4.9 1.5.5
 sudo chown -R ubuntu.ubuntu fabric-samples
 ```
+-->
 
-### Instalação do cliente Blockchain:
+## Instalação do cliente Blockchain:
 - Link de Referência: https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
 - Enroll Member Admin 
 -- Quando registrar o usuário admin utilizar o comando sem variáveis
