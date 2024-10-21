@@ -1,1 +1,1 @@
-![Arquitetura SHDM AWS](https://github.com/rafaelglima/smarthealth/blob/81d5e1c4dfec5ed7b1319eac365440d4d24033cd/arquitetura-shdm-aws/arquitetura-shdm-aws.pdf)
+![Arquitetura SHDM AWS](https://github.com/rafaelglima/smarthealth/blob/9f277a031da3d8017eb72b7a0f6294a992b69d46/arquitetura-shdm-aws/arquitetura-shdm-aws.png)
