@@ -4,9 +4,7 @@
 
 1. (Arquivo [shdm-item3-iot-device-simulator-ec2](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item3-iot-device-simulator-ec2.yaml))
 
-2. (Arquivo [imagensupload](https://github.com/rafaelglima/smarthealth/blob/main/simuladores/imagesupload.py))
-
-3. (Arquivo [iotpaciente](https://github.com/rafaelglima/smarthealth/blob/main/simuladores/iotpaciente.py))
+2. (Arquivo [iotpaciente](https://github.com/rafaelglima/smarthealth/blob/main/simuladores/iotpaciente.py))
 
 
 <!-- ## Criar a Stack com o Template do IoT Device Simulator 
