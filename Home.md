@@ -35,7 +35,7 @@ Este é um repositório com o passo a passo dos principais componentes para cons
 
 ## 2 - Cenário SHDM
 
-### 2.1 - [Arquitetura do Estudo de Caso](arquietura_smarthealth)
+### 2.1 - [Arquitetura do Estudo de Caso](arquitetura_shdm_aws)
 
 ### 2.2 - [VPCs, Subnets e Bastion Host](vpc_subnets)
 
