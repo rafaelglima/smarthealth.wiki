@@ -2,13 +2,13 @@
 
 ## Criando o banco de dados usando o CloudFormation
 
-1. (Arquivo [shdm-item10-rds-hapifhir.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item10-rds-hapifhir.yaml))
+1. (Arquivo [shdm-item10-rds-hapifhir.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item10-rds-hapifhir.yaml))
 
-* Observação: Por questões de custos envolvidos, não foi considerada a replicação nesse script do CloudFormation.
+* Observação: Por questões de custos envolvidos, não foi considerada a replicação do SGBD nesse script do CloudFormation. Posteriormente durante as simulações foi adicionado o recurso via console.
 
 ## Importando a Base de Dados do Hapi Fhir
 
-1. (Arquivo: [dbhapifhir.sql](https://github.com/rafaelglima/smarthealth/blob/main/dbhapifhir.sql))
+1. (Arquivo: [dbhapifhir.sql](https://github.com/rafaelglima/smarthealth/blob/main/arquivos-hapifhir/dbhapifhir.sql))
 
 * Observação: Essa base foi gerada via dump em uma instalação local do Hapi Fhir via Docker.
 * Deve-se verificar o endereço de conexão (DBEndpoint) em Outputs da Stack criada e deve-se conectar a partir do Bastion Host.
