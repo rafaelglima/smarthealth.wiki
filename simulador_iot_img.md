@@ -1,11 +1,12 @@
-# Simulador IoT (IoT Device Simulator)
+# Simulador IoT
 
 ## Criar a Stack com a Instância EC2 para rodar os Simuladores em Linguagem Python Criados
 
 1. (Arquivo [shdm-item3-iot-device-simulator-ec2](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item3-iot-device-simulator-ec2.yaml))
 
-2. (Arquivo [iotpaciente](https://github.com/rafaelglima/smarthealth/blob/main/simuladores/iotpaciente.py))
+2. (Arquivo [iotpaciente.py](https://github.com/rafaelglima/smarthealth/blob/main/scripts-ingestao/iotpaciente.py))
 
+Observação: Pode-se alterar a quantidade de dispositivos, intervalo de envio e tempo total das simulações.
 
 <!-- ## Criar a Stack com o Template do IoT Device Simulator 
 
@@ -32,6 +33,13 @@
 * Quedas
 * Umidade Relativa
 * Temperatura Ambiente
+
+# Script para Ingestão de Imagens
+
+* Esse script em Python é responsável pelo envio de imagens para a camada em névoa.
+2. (Arquivo [imagesupload.py](https://github.com/rafaelglima/smarthealth/blob/main/scripts-ingestao/imagesupload.py))
+
+Observação: O envio durante as simulações foi realizado a parte da VM EC2 criada.
 
 <!-- # Referências -->
 <!-- [Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/) -->
