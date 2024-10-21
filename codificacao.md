@@ -1,23 +1,23 @@
-# Codificação - Funções Lambda e Chaincode
+# Codificação - Funções Lambda
 
 ## Função Lambda - Camada de Usuários - Ingestão de Imagens (Python)
 
 * Código da AWS Lambda responsável por receber imagens e salvar no Datalake
 1. ([lambda-users-s3](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-users-s3)) 
 
-## Função Lambda - Camada de Usuários - IPFS (Python)
+## Função Lambda - Camada em Névoa - IPFS (Python)
 
-* Código AWS Lambda para salvar imagens no sistema IPFS
+* Código AWS Lambda para receber imagens e salvar via POST no sistema IPFS
 1. ([lambda-fog-ipfs](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-fog-ipfs)) 
 
 ## Função Lambda - Camada em Névoa - IoT (Python)
 
-* Código das funções lambda IoT de cada tipo de sensor que processam mensagens MQTT gravando as informações no HAPI FHIR e na BlockChain.
+* Código das funções lambda IoT de cada tipo de sensor que processam mensagens MQTT gravando as informações no HAPI FHIR e na BlockChain via POST.
 1. ([lambda-fog-iot](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-fog-iot)) 
 
 ## Função Lambda - Camada em Nuvem - API Blockchain (Node.js)
 
-* Código responsável pelas funções que são usadas pelas lambdas para se conectarem a blockchain
+* Código responsável para conexão à rede Blockchain Hyperledger Fabric (Amazon Managed Blockchain)
 1. ([lambda-cloud-bc](https://github.com/rafaelglima/smarthealth/tree/main/lambdas/lambda-cloud-bc)) 
 
 
