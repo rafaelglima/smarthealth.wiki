@@ -6,7 +6,7 @@
 
 * Foi criado o cluster Amazon MSK utilizando o arquivo via Cloud Formation.
 
-1. (Arquivo: [shdm-item11-msk-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item11-msk-sa-east-1.yaml))
+1. (Arquivo: [shdm-item11-msk-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item11-msk-sa-east-1.yaml))
 
 * Configurações conforme o link:
 [IoT com MSK] (https://aws.amazon.com/blogs/iot/how-to-integrate-aws-iot-core-with-amazon-msk/)
@@ -44,7 +44,7 @@ ${get_secret('AmazonMSK_chave', 'SecretString', 'password', 'arn:aws:iam::730335
 
 ## Criar o Bucket S3 para representar o repositório (Data Lake) de imagens / arquivos de sistemas médicos que vieram a partir da camada de Usuários
 
-1. (Arquivo: [shdm-item14-buckets3-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item14-buckets3-fog.yaml))
+1. (Arquivo: [shdm-item14-buckets3-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item14-buckets3-fog.yaml))
 
 * Antes de criar o bucket, crie uma chave no KMS e altere no arquivo acima (KMS-KEY-ARN). Ao criar essa chave deve-se atribuir a permissão para a role da função lambda (via console do KMS).
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket que foram inseridos pelo Amazon Kinesis Firehose.
