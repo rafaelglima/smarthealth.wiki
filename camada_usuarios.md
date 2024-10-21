@@ -101,7 +101,7 @@ aws lambda publish-layer-version --layer-name layer-users-s3 --zip-file fileb://
 
 ### Criando Endpoint (VPC Endpoint) via Cloud Formation para que para que a Lambda da VPC de usuários e névoa se comunique com o S3, conforme arquivo abaixo:
 
-1. (Arquivo: [shdm-item15-endpoint-users-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item15-endpoint-users-fog.yaml))
+1. (Arquivo: [shdm-item15-endpoint-users-fog.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item15-endpoint-users-fog.yaml))
 
 ### Definindo as subredes e layer da implantação da função Lambda no arquivo .chalice/config.json
 
