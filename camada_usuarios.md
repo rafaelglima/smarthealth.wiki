@@ -2,14 +2,14 @@
 
 ## Criar o Bucket S3 para representar o repositório de imagens / arquivos de sistemas médicos na Camada de Usuários
 
-1. (Arquivo: [shdm-item8-buckets3-users.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item8-buckets3-users.yaml))
+1. (Arquivo: [shdm-item8-buckets3-users.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item8-buckets3-users.yaml))
 
 * Antes de criar o bucket, crie uma chave no KMS e altere no arquivo acima (KMS-KEY-ARN). Ao criar essa chave deve-se atribuir a permissão para a role da função lambda (via console do KMS).
 * Após a criação do Bucket será necessário criar uma função Lambda que será acionada mediante inserção de arquivos no Bucket
 
 ## Criar o ambiente de desenvolvimento no Cloud9
 
-1. (Arquivo: [shdm-item9-cloud9-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/shdm-item9-cloud9-sa-east-1.yaml))
+1. (Arquivo: [shdm-item9-cloud9-sa-east-1.yaml](https://github.com/rafaelglima/smarthealth/blob/main/cloudformation-shdm/shdm-item9-cloud9-sa-east-1.yaml))
 
 * Após criar o ambiente do Cloud9, deve-se criar um usuário para acesso ao cli pelo terminal. 
 * Caso não queria utilizar o Cloud9 pode-se criar as funções lambdas pela máquina BastionHost.
