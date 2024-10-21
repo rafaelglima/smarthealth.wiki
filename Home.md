@@ -3,7 +3,7 @@
 
 # Sobre este projeto
 
-Este é o repositório com o passo a passo dos principais de implementação e experimentação referente à arquitetura de saúde inteligente SHDM.
+Este é o repositório com o passo a passo da implementação e experimentação referente à arquitetura de saúde inteligente SHDM.
 
 ***
 
