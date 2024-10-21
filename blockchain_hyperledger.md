@@ -27,8 +27,8 @@ curl -sSL https://bit.ly/2ysbOFE | sudo bash -s -- 2.4.9 1.5.5
 sudo chown -R ubuntu.ubuntu fabric-samples
 ```
 
-### Seguir link para instalação client BC:
-- https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
+### Instalação do cliente Blockchain:
+- Link de Referência: https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/get-started-create-client.html
 - Enroll Member Admin 
 -- Quando registrar o usuário admin utilizar o comando sem variáveis
 ```
@@ -36,9 +36,8 @@ fabric-ca-client enroll \
 -u 'https://admin:senha@ca.m-yumwzw4djngv5k2mj6ppuunb7y.n-5ldyibq45vhapchemzvkilage4.managedblockchain.us-east-1.amazonaws.com:30002' \
 --tls.certfiles /home/ec2-user/managedblockchain-tls-chain.pem -M /home/ec2-user/admin-msp
 ```
-------------------------------
 
-## Criar o chaincode smarthealth na pasta:
+### Criar o chaincode smarthealth na pasta:
 ```
  ˜/fabric-samples/chaincode/smarthealth/go
 ```
