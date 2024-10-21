@@ -44,7 +44,7 @@ Este é o repositório com o passo a passo dos principais de implementação e e
 
 ### 2.4 - [Camada de Usuários - Bucket S3, Cloud9 e AWS Lambda](camada_usuarios)
 
-### 2.5 - [Camada em Névoa - Ingestão de Dados, Arquitetura Lambda e AWS Lambda](camada_em_nevoa)
+### 2.5 - [Camada em Névoa - Ingestão de Dados, AWS MSK (Apache Kafka) e AWS Lambda](camada_em_nevoa)
 
 ### 2.6 - [Camada em Nuvem - SGBD PostgreSQL (Amazon RDS)](sgbd_postgresql)
 
@@ -56,12 +56,7 @@ Este é o repositório com o passo a passo dos principais de implementação e e
 
 <!-- ### 3.10 - [Camada em Nuvem - SIS Web (Amazon EC2 + Auto Scaling + Load Balancer)](sis_web) -->
 
-### 2.10 - [Codificação](codificacao) 
- * Lambda-Users-S3 (Linguagem: Python)
- * Lambda-Fog-IoT (Linguagem: Python)
- * Lambda-Fog-IPFS (Linguagem: Python)
- * Lambda-Cloud-BC (Linguagem: Node.js)
- * Chaincode SmartHealthCC (Linguagem: Go)
+### 2.10 - [Codificação - Funções Lambda e Chaincode](codificacao) 
 
 ***
 
