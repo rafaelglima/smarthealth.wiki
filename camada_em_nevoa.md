@@ -2,7 +2,7 @@
 
 ## Configurando o Amazon MSK (Cluster Apache Kafka)
 
-* Embora seja possível utilizar outro serviço similar como o Amazon Data Kinesis Data Stream, optou-se pelo Apache Kafka gerenciado pela AWS uma vez que é possível definir a subredes, o que tornaria o ambiente mais próximo de um cenário em uma rede Fog local.
+* Embora seja possível utilizar outro serviço similar como o Amazon Data Kinesis Data Stream, optou-se pelo Apache Kafka gerenciado pela AWS uma vez que é possível definir quais as suas subredes, o que torna o ambiente mais próximo de um cenário Fog e multi plataforma.
 
 * Foi criado o cluster Amazon MSK utilizando o arquivo via Cloud Formation.
 
@@ -181,8 +181,7 @@ aws lambda publish-layer-version --layer-name layer-fog-ipfs --zip-file fileb://
 ## Criar o processo para receber dados dos sensores IoT da Camada Usuários
 
 * Após a criação do Amazon MSK (Apache Kafka) deve-se criar as Roles para cada tipo de sensor do IoT Device Simulator no IoT Core (e criar a VPC Destination) para o envio dos dados dos sensores para o Amazon MSK.
-* Além disso, deve-se criar no Amazon MSK a integração de Delivery pro S3.
-* Depois deve-se criar uma função Lambda que será acionada mediante o envio de dados do Firehose para o Data Lake S3.
+* Além disso, deve-se criar no Amazon MSK a integração de Delivery para AWS Lambda via Pipes do EventBridge.
 
 ### ----
 
