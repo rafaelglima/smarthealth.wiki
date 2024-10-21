@@ -33,5 +33,5 @@
 * Umidade Relativa
 * Temperatura Ambiente
 
-# Referências
+<!-- # Referências -->
 <!-- [Iot Device Simulator] (https://aws.amazon.com/solutions/implementations/iot-device-simulator/) -->
