@@ -1,4 +1,4 @@
-<h1 align="center">Smart Health - SHDM</h1>
+<h1 align="center">Smart Health Data Management - SHDM</h1>
 <p align="center"><i>Repositório da Arquitetura SHDM (Smart Health Data Management) utilizando Amazon Web Services (AWS)</i></p>
 
 # Sobre este projeto
