@@ -56,7 +56,7 @@ Este é o repositório com o passo a passo dos principais de implementação e e
 
 <!-- ### 3.10 - [Camada em Nuvem - SIS Web (Amazon EC2 + Auto Scaling + Load Balancer)](sis_web) -->
 
-### 2.10 - [Codificação - Funções Lambda e Chaincode](codificacao) 
+### 2.10 - [Codificação - Funções Lambda](codificacao) 
 
 ***
 
