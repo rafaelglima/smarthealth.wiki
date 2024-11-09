@@ -69,6 +69,8 @@ pip install botocore
 pip install confluent_kafka
 pip install aws-msk-iam-sasl-signer-python
 pip install sockets
+pip install pymysql
+pip install datetime
 pip install kafka-python
 chalice new-project
 [definir nome lambda-users-s3 e escolher S3 Event Handler]
@@ -91,6 +93,8 @@ python -m pip install botocore --no-deps -t python/ && \
 python -m pip install confluent_kafka -t python/ && \
 python -m pip install aws-msk-iam-sasl-signer-python --no-deps -t python/ && \
 python -m pip install sockets -t python/ && \
+python -m pip install pymysql -t python/ && \
+python -m pip install datetime -t python/ && \
 python -m pip install kafka-python -t python/
 
 zip -r layer-users-s3.zip python
