@@ -118,7 +118,8 @@ aws lambda publish-layer-version --layer-name layer-users-s3 --zip-file fileb://
   "stages": {
     "dev": {
       "api_gateway_stage": "api",
-      "subnet_ids": ["subnet-061f1004db1eb262d","subnet-0c9c052579959e058","subnet-02e5e36c5aba9937a"],
+      "subnet_ids": ["subnet1-id","subnet2-id","subnet3-id"],
+      "security_group_ids": ["sg_id"],
       "layers": ["arn:aws:lambda:sa-east-1:730335447253:layer:layer-users-s3:1"]
     }
   }
